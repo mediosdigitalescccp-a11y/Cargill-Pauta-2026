@@ -179,7 +179,7 @@ table.t td.mu{color:var(--muted)}
 .cre .rw{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)}
 .cre .rw b{color:var(--fg)}
 .cre .pl{height:5px;border-radius:3px;background:var(--ig);overflow:hidden;margin-top:4px}
-.cre .pl i{display:block;height:100%;background:var(--fb)}
+.cre .pl{display:flex}.cre .pl i{display:block;height:100%;background:var(--fb);flex:none}.cre .pl i.ig{background:var(--ig)}.cre .pl i.am{background:#8E97A6}
 .more{display:block;margin:16px auto 0;border:1px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;padding:9px 20px;border-radius:9px;cursor:pointer}
 .more:hover{background:var(--ink);color:#fff}
 .more[hidden]{display:none}
@@ -442,7 +442,7 @@ footer svg circle{fill:var(--gold)}
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="datos.js?v=20261207c"></script>
+<script src="datos.js?v=20261207d"></script>
 <script>
 (() => {
 const D = window.CG;
@@ -862,10 +862,10 @@ function moreBtn(id, key, tot, word, fn) { const b = $('#' + id); b.hidden = tot
 const perTxt = (c) => MES[+c.desde.slice(5, 7) - 1] + (c.desde.slice(5, 7) !== c.hasta.slice(5, 7) ? ' a ' + MES[+c.hasta.slice(5, 7) - 1] : '');
 function drawCre() {
   const u = unit(), list = u.cre.slice(0, NB.cre);
-  $('#cresSub').textContent = `Los ${u.cre.length} creativos del año ordenados por impresiones. El alcance promedio diario es el promedio de los días en que el anuncio estuvo al aire (no es acumulado). El símbolo de reproducción identifica los videos y la barra muestra el reparto de impresiones entre Facebook (azul) e Instagram (rosado).`;
+  $('#cresSub').textContent = `Los ${u.cre.length} creativos del año ordenados por impresiones. El alcance promedio diario es el promedio de los días en que el anuncio estuvo al aire (no es acumulado). El símbolo de reproducción identifica los videos y la barra muestra el reparto de impresiones entre Facebook (azul) e Instagram (rosado)${u.cre.some((c) => c.amb) ? '; en gris, los anuncios de campañas que corren en ambas redes, contados una sola vez' : ''}.`;
   moreBtn('mCre', 'cre', u.cre.length, 'creativos', drawCre);
   $('#cres').innerHTML = list.map((c, i) => `<article class="cre"><div class="th${isVid(c.nombre) ? ' vd' : ''}"><span class="rk">#${i + 1}</span>${isVid(c.nombre) ? `<span class="play">${PLAY}</span><span class="tag">Video</span>` : ''}<div class="ph">${pretty(c.nombre)}</div>${c.url ? `<img src="${c.url}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>
-    <div class="bd"><span class="nm">${pretty(c.nombre)}</span><div class="rw"><span>Impresiones</span><b>${F.M(c.imp)}</b></div>${u.ext ? `<div class="rw"><span>${u.ext}</span><b>${F.i(c.ext)}</b></div>` : ''}<div class="rw hl"><span>${c.dias > 1 ? 'Alcance prom. diario' : 'Alcance'}</span><b>${F.M(c.alc)}</b></div><div class="rw"><span>Días al aire</span><b>${c.dias}</b></div><div class="rw"><span>Periodo</span><b>${perTxt(c)}</b></div><div class="pl" title="Facebook ${F.p0(c.fb / (c.fb + c.ig || 1))}"><i style="width:${c.fb / (c.fb + c.ig || 1) * 100}%"></i></div></div></article>`).join('');
+    <div class="bd"><span class="nm">${pretty(c.nombre)}</span><div class="rw"><span>Impresiones</span><b>${F.M(c.imp)}</b></div>${u.ext ? `<div class="rw"><span>${u.ext}</span><b>${F.i(c.ext)}</b></div>` : ''}<div class="rw hl"><span>${c.dias > 1 ? 'Alcance prom. diario' : 'Alcance'}</span><b>${F.M(c.alc)}</b></div><div class="rw"><span>Días al aire</span><b>${c.dias}</b></div><div class="rw"><span>Periodo</span><b>${perTxt(c)}</b></div>${(() => { const t = c.fb + c.ig + (c.amb || 0) || 1; return `<div class="pl" title="Facebook ${F.p0(c.fb / t)} · Instagram ${F.p0(c.ig / t)}${c.amb ? ` · Ambas redes ${F.p0(c.amb / t)}` : ''}"><i style="width:${c.fb / t * 100}%"></i><i class="ig" style="width:${c.ig / t * 100}%"></i><i class="am" style="width:${(c.amb || 0) / t * 100}%"></i></div>`; })()}</div></article>`).join('');
 }
 
 function drawGoogle() {

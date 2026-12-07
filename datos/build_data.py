@@ -43,12 +43,15 @@ def mes(rows, ci):
     return {g(r, ci)[:7]: N(g(r, ci + 1)) for r in rows if es_fecha(g(r, ci)) and g(r, ci + 1)}
 
 PL = {'facebook': 'FB', 'instagram': 'IG'}
-def creativos(rows, ci, cols, plat_fija=None):
+def creativos(rows, ci, cols, plat_fija=None, omitir=frozenset(), ambas=frozenset()):
     # cols: url, nombre, plat (o None), reach, imp, extra
     A = {}
     for r in rows:
         if not es_fecha(g(r, ci)): continue
         nom = g(r, ci + cols['nombre']); p = plat_fija or PL.get(g(r, ci + cols['plat']), 'Otras')
+        k = (g(r, ci), nom, g(r, ci + cols['imp']), g(r, ci + cols['reach']) if cols.get('reach') is not None else '')
+        if k in omitir: continue
+        if k in ambas: p = 'AMB'
         a = A.setdefault(nom, dict(nombre=nom, url='', f=g(r, ci), imp=0, ext=0, plat=collections.Counter(), dias=set(), f0=g(r, ci), f1=g(r, ci), rd=collections.defaultdict(int)))
         if cols.get('reach') is not None:
             # alcance diario del anuncio: se toma la plataforma con mayor alcance ese día (nunca se suman plataformas)
@@ -60,7 +63,7 @@ def creativos(rows, ci, cols, plat_fija=None):
         a['f0'] = min(a['f0'], g(r, ci)); a['f1'] = max(a['f1'], g(r, ci))
     out = []
     for a in A.values():
-        out.append(dict(nombre=a['nombre'], url=a['url'], imp=a['imp'], ext=a['ext'], fb=a['plat']['FB'], ig=a['plat']['IG'], dias=len(a['dias']), desde=a['f0'], hasta=a['f1'],
+        out.append(dict(nombre=a['nombre'], url=a['url'], imp=a['imp'], ext=a['ext'], fb=a['plat']['FB'], ig=a['plat']['IG'], amb=a['plat']['AMB'], dias=len(a['dias']), desde=a['f0'], hasta=a['f1'],
                         alc=round(sum(a['rd'].values()) / len(a['rd'])) if a['rd'] else 0))
     out.sort(key=lambda x: -x['imp'])
     return out
@@ -106,11 +109,14 @@ igv = collections.Counter()
 tt_dia = meta_dia(t[1:], 1, dict(reach=2, imp=3, eng=4, cost=6, lc=8, vid=None, thru=None), tt_linea)
 for r in t[1:]:
     if es_fecha(g(r, 1)): igv[g(r, 1)[:7]] += I(g(r, 7))
-cre_fb = creativos(t[1:], 41, dict(url=1, nombre=2, plat=None, reach=3, imp=4), 'FB'); cre_ig = creativos(t[1:], 62, dict(url=1, nombre=2, plat=None, reach=3, imp=4), 'IG')
+# Las campañas que corren en ambas redes aparecen idénticas en los bloques FB e IG de la hoja: se cuentan una sola vez como "Ambas redes"
+_k = lambda r, ci: (g(r, ci), g(r, ci + 2), g(r, ci + 4), g(r, ci + 3))
+DUP = {_k(r, 41) for r in t[1:] if es_fecha(g(r, 41))} & {_k(r, 62) for r in t[1:] if es_fecha(g(r, 62))}
+cre_fb = creativos(t[1:], 41, dict(url=1, nombre=2, plat=None, reach=3, imp=4), 'FB', ambas=DUP); cre_ig = creativos(t[1:], 62, dict(url=1, nombre=2, plat=None, reach=3, imp=4), 'IG', omitir=DUP)
 cm = {}
 for a in cre_fb + cre_ig:
-    b = cm.setdefault(a['nombre'], dict(a, imp=0, fb=0, ig=0, dias=0, alc=0))
-    b['imp'] += a['imp']; b['fb'] += a['fb']; b['ig'] += a['ig']; b['dias'] = max(b['dias'], a['dias']); b['alc'] = max(b.get('alc', 0), a['alc'])
+    b = cm.setdefault(a['nombre'], dict(a, imp=0, fb=0, ig=0, amb=0, dias=0, alc=0))
+    b['imp'] += a['imp']; b['fb'] += a['fb']; b['ig'] += a['ig']; b['amb'] += a['amb']; b['dias'] = max(b['dias'], a['dias']); b['alc'] = max(b.get('alc', 0), a['alc'])
     b['desde'] = min(b['desde'], a['desde']); b['hasta'] = max(b['hasta'], a['hasta'])
     if a['hasta'] >= b['hasta'] and a['url']: b['url'] = a['url']
 tcre = sorted(cm.values(), key=lambda x: -x["imp"])
