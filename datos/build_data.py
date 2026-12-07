@@ -49,7 +49,10 @@ def creativos(rows, ci, cols, plat_fija=None):
     for r in rows:
         if not es_fecha(g(r, ci)): continue
         nom = g(r, ci + cols['nombre']); p = plat_fija or PL.get(g(r, ci + cols['plat']), 'Otras')
-        a = A.setdefault(nom, dict(nombre=nom, url='', f=g(r, ci), imp=0, ext=0, plat=collections.Counter(), dias=set(), f0=g(r, ci), f1=g(r, ci)))
+        a = A.setdefault(nom, dict(nombre=nom, url='', f=g(r, ci), imp=0, ext=0, plat=collections.Counter(), dias=set(), f0=g(r, ci), f1=g(r, ci), rd=collections.defaultdict(int)))
+        if cols.get('reach') is not None:
+            # alcance diario del anuncio: se toma la plataforma con mayor alcance ese día (nunca se suman plataformas)
+            d = g(r, ci); a['rd'][d] = max(a['rd'][d], I(g(r, ci + cols['reach'])))
         imp = I(g(r, ci + cols['imp'])); a['imp'] += imp; a['plat'][p] += imp; a['dias'].add(g(r, ci))
         if cols.get('ext') is not None: a['ext'] += I(g(r, ci + cols['ext']))
         u = g(r, ci + cols['url'])
@@ -57,7 +60,8 @@ def creativos(rows, ci, cols, plat_fija=None):
         a['f0'] = min(a['f0'], g(r, ci)); a['f1'] = max(a['f1'], g(r, ci))
     out = []
     for a in A.values():
-        out.append(dict(nombre=a['nombre'], url=a['url'], imp=a['imp'], ext=a['ext'], fb=a['plat']['FB'], ig=a['plat']['IG'], dias=len(a['dias']), desde=a['f0'], hasta=a['f1']))
+        out.append(dict(nombre=a['nombre'], url=a['url'], imp=a['imp'], ext=a['ext'], fb=a['plat']['FB'], ig=a['plat']['IG'], dias=len(a['dias']), desde=a['f0'], hasta=a['f1'],
+                        alc=round(sum(a['rd'].values()) / len(a['rd'])) if a['rd'] else 0))
     out.sort(key=lambda x: -x['imp'])
     return out
 
@@ -76,7 +80,7 @@ delicia = dict(id='delicia', nombre='Delicia',
     mes=dict(reach=mes(V('Data_Meta_Global_Ads_O1_Y20.json'), 1), frec=mes(V('Data_Meta_Global_Ads_O1_Y20.json'), 5), cpm=mes(V('Data_Meta_Global_Ads_O1_Y20.json'), 9),
              reach_fb=mes(V('Data_FB_Global_Ads_O1_Y20.json'), 1), reach_ig=mes(V('Data_IG_Global_Ads_O1_Y20.json'), 1)),
     dem=dem(V('Data_Meta_Global_Ads_AJ1_AU30.json'), 1),
-    cre=creativos(V('del_cre.json')[1:], 0, dict(url=1, nombre=2, plat=3, imp=5, ext=6)),
+    cre=creativos(V('del_cre.json')[1:], 0, dict(url=1, nombre=2, plat=3, reach=4, imp=5, ext=6)),
     ext='Interacciones', clics='Clics en el enlace', video=True)
 
 # ---------- Kimby ----------
@@ -89,7 +93,7 @@ def kimby(main, cre, nombre, dem_ci):
         dia=meta_dia(m[1:], 1, dict(reach=2, imp=3, eng=4, cost=7, lc=5, vid=9, thru=10)),
         mes=dict(reach=mes(m[1:], 19), frec=mes(c[1:], 10), cpm=mes(c[1:], 14)), igv=dict(igv),
         dem=dem(V('Data_DEM_FB_Ads_A1_AE40.json'), dem_ci),
-        cre=creativos(c[1:], 1, dict(url=1, nombre=2, plat=3, imp=5, ext=6)),
+        cre=creativos(c[1:], 1, dict(url=1, nombre=2, plat=3, reach=4, imp=5, ext=6)),
         ext=None, clics='Clics', video=True)
 kp = kimby('kp_main.json', 'kp_cre.json', 'Kimby Pollo', 1)
 ke = kimby('ke_main.json', 'ke_cre.json', 'Kimby Embutido', 14)
@@ -102,11 +106,11 @@ igv = collections.Counter()
 tt_dia = meta_dia(t[1:], 1, dict(reach=2, imp=3, eng=4, cost=6, lc=8, vid=None, thru=None), tt_linea)
 for r in t[1:]:
     if es_fecha(g(r, 1)): igv[g(r, 1)[:7]] += I(g(r, 7))
-cre_fb = creativos(t[1:], 41, dict(url=1, nombre=2, plat=None, imp=4), 'FB'); cre_ig = creativos(t[1:], 62, dict(url=1, nombre=2, plat=None, imp=4), 'IG')
+cre_fb = creativos(t[1:], 41, dict(url=1, nombre=2, plat=None, reach=3, imp=4), 'FB'); cre_ig = creativos(t[1:], 62, dict(url=1, nombre=2, plat=None, reach=3, imp=4), 'IG')
 cm = {}
 for a in cre_fb + cre_ig:
-    b = cm.setdefault(a['nombre'], dict(a, imp=0, fb=0, ig=0, dias=0))
-    b['imp'] += a['imp']; b['fb'] += a['fb']; b['ig'] += a['ig']; b['dias'] = max(b['dias'], a['dias'])
+    b = cm.setdefault(a['nombre'], dict(a, imp=0, fb=0, ig=0, dias=0, alc=0))
+    b['imp'] += a['imp']; b['fb'] += a['fb']; b['ig'] += a['ig']; b['dias'] = max(b['dias'], a['dias']); b['alc'] = max(b.get('alc', 0), a['alc'])
     b['desde'] = min(b['desde'], a['desde']); b['hasta'] = max(b['hasta'], a['hasta'])
     if a['hasta'] >= b['hasta'] and a['url']: b['url'] = a['url']
 tcre = sorted(cm.values(), key=lambda x: -x["imp"])
