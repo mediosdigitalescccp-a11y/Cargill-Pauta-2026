@@ -8,194 +8,258 @@
 <meta name="description" content="Informe anual 2026 de pauta digital de Kimby, Delicia y Tip-Top (Cargill Nicaragua).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
 <style>
-:root{--bg:#F6F4F1;--card:#FFFFFF;--fg:#1D1B19;--muted:#6E6862;--line:#E7E2DC;--soft:#FAF8F5;
-  --fb:#1877F2;--ig:#D62976;--yt:#FF0000;--gg:#34A853;
-  --c1:#E2231A;--c2:#F2A900;--c3:#7A4B00;--hero:#FFC501;--heroFg:#3A1D00;--tint:#FFF6DA}
-body[data-b="kimby"]{--c1:#E2231A;--c2:#E9A400;--c3:#7A4B00;--hero:#FFC501;--heroFg:#3A1D00;--tint:#FFF6DA;--bg:#FFE48A;--card:#FFFBEC;--soft:#FFF2C6;--line:#F0DC9C}
-body[data-b="delicia"]{--c1:#D3001C;--c2:#F2B705;--c3:#5B0A14;--hero:#FD0002;--heroFg:#FFFFFF;--tint:#FFE3E3;--bg:#F9C6C6;--card:#FFF6F5;--soft:#FFE6E4;--line:#F2CFCB}
-body[data-b="tiptop"]{--c1:#DD040D;--c2:#FFC20E;--c3:#222222;--hero:#DD040D;--heroFg:#FFFFFF;--tint:#FFEFD0;--bg:#F9CDAE;--card:#FFF8EC;--soft:#F8EBCD;--line:#EADBC0}
+:root{--ink:#141A24;--ink2:#1F2733;--bg:#EEF0F3;--card:#FFFFFF;--fg:#151A22;--muted:#5F6672;--line:#DFE3E8;--soft:#F5F6F8;
+  --fb:#1877F2;--ig:#D62976;--yt:#E00000;--gg:#1E9E73;
+  --c1:#E2231A;--c2:#E9A400;--c3:#7A4B00;--hero:#FFC501;--heroFg:#3A1D00;--tint:#FFF6DA}
+body[data-b="kimby"]{--c1:#D8231A;--c2:#E2A200;--c3:#6B4300;--hero:#FFC501;--heroFg:#2E1800;--tint:#FFF3CF;--bg:#F6EBC6;--card:#FFFDF6;--soft:#FBF3DA;--line:#EADDB2}
+body[data-b="delicia"]{--c1:#C8001A;--c2:#E3A800;--c3:#55101A;--hero:#E8000F;--heroFg:#FFFFFF;--tint:#FBE3E3;--bg:#F3D6D6;--card:#FFFAFA;--soft:#FAEDED;--line:#EBCFCF}
+body[data-b="tiptop"]{--c1:#C9070D;--c2:#F0A400;--c3:#3A1A0E;--hero:#C9070D;--heroFg:#FFFFFF;--tint:#FCEBD6;--bg:#F2DCC8;--card:#FFFBF5;--soft:#F9EEDF;--line:#E9D6BF}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Montserrat",system-ui,sans-serif;color:var(--fg);background:var(--bg);transition:background .25s;font-size:14px;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:"Montserrat",system-ui,sans-serif;color:var(--fg);background:var(--bg);font-size:14px;-webkit-font-smoothing:antialiased;transition:background .25s}
 h1,h2,h3,h4,p{margin:0}
-.wrap{max-width:1320px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
 .num{font-variant-numeric:tabular-nums}
 
 /* Portada */
-.cover{background:radial-gradient(900px 420px at 85% 0%,rgba(255,197,1,.25),transparent 60%),radial-gradient(800px 420px at 0% 100%,rgba(221,4,13,.18),transparent 60%),#1B1714;color:#fff;padding:34px 0 36px}
+.cover{background:linear-gradient(115deg,#0E131B 0%,#18202C 62%,#222B38 100%);color:#fff;padding:30px 0 34px;position:relative;overflow:hidden}
+.cover::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#FFC501 0 33.3%,#E8000F 33.3% 66.6%,#C9070D 66.6%);height:4px}
+.cover::after{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border:1px solid rgba(255,255,255,.07);border-radius:50%;box-shadow:0 0 0 70px rgba(255,255,255,.015),0 0 0 140px rgba(255,255,255,.012)}
+.cover .wrap{position:relative;z-index:1}
 .cover-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.um{background:#13294B;border-radius:14px;padding:8px 14px;display:inline-flex;border:1px solid rgba(255,255,255,.18)}
-.um img{height:30px;display:block}
-.cover .eyebrow{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#FFC501}
-.cover h1{font-size:clamp(28px,4vw,48px);font-weight:900;line-height:1.05;margin-top:18px}
-.cover h1 span{display:block;font-size:.42em;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:10px}
-.cover .bajada{margin-top:12px;max-width:760px;color:rgba(255,255,255,.82);font-size:15px;line-height:1.6}
-.brands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
-.bcard{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:14px;color:#fff;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s;text-align:left;font:inherit}
-.bcard:hover{transform:translateY(-2px);background:rgba(255,255,255,.12)}
-.bcard img{width:96px;height:96px;border-radius:14px;display:block;object-fit:cover}
-.bcard b{display:block;font-size:18px;font-weight:800}
-.bcard small{display:block;color:rgba(255,255,255,.72);font-size:12px;margin-top:2px}
-.bcard .st{display:flex;gap:14px;margin-top:8px;flex-wrap:wrap}
-.bcard .st span{font-size:11px;color:rgba(255,255,255,.7)}
-.bcard .st span b{font-size:14px;color:#fff;display:block}
+.um{background:#13294B;border-radius:10px;padding:8px 14px;display:inline-flex;border:1px solid rgba(255,255,255,.16)}
+.um img{height:28px;display:block}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.cover h1{font-size:clamp(28px,3.6vw,44px);font-weight:800;line-height:1.08;margin-top:26px;letter-spacing:-.01em}
+.cover h1 span{display:block;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#FFC501;margin-bottom:12px}
+.cover .bajada{margin-top:12px;max-width:820px;color:rgba(255,255,255,.78);font-size:14.5px;line-height:1.65}
+.idx{margin-top:26px;border:1px solid rgba(255,255,255,.12);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.03)}
+.idx-h{display:grid;grid-template-columns:56px 260px repeat(4,minmax(0,1fr)) 130px;gap:14px;padding:10px 18px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);border-bottom:1px solid rgba(255,255,255,.1)}
+.ir{display:grid;grid-template-columns:56px 260px repeat(4,minmax(0,1fr)) 130px;gap:14px;align-items:center;width:100%;padding:14px 18px;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.08);color:#fff;font:inherit;text-align:left;cursor:pointer;transition:background .15s}
+.ir:last-child{border-bottom:0}
+.ir:hover{background:rgba(255,255,255,.06)}
+.ir .n{font-size:22px;font-weight:800;color:rgba(255,255,255,.35)}
+.ir .nm{display:flex;align-items:center;gap:12px}
+.ir .nm img{width:54px;height:54px;border-radius:10px;object-fit:cover;flex:none}
+.ir .nm b{display:block;font-size:16px;font-weight:800}
+.ir .nm small{display:block;font-size:11.5px;color:rgba(255,255,255,.6);margin-top:2px}
+.ir .m small{display:none}
+.ir .m b{font-size:15px;font-weight:700}
+.ir .m em{display:block;font-style:normal;font-size:11px;color:rgba(255,255,255,.55);margin-top:2px}
+.ir .go{justify-self:end;font-size:12px;font-weight:700;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:8px 12px;white-space:nowrap}
+.ir:hover .go{background:#fff;color:var(--ink)}
 
-/* Tabs */
-.tabs{position:sticky;top:0;z-index:30;background:rgba(27,23,20,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
-.tabs .wrap{display:flex;align-items:center;gap:8px;height:58px;overflow-x:auto;scrollbar-width:none}
+/* Pestañas */
+.tabs{position:sticky;top:0;z-index:30;background:rgba(20,26,36,.97);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+.tabs .wrap{display:flex;align-items:center;gap:6px;height:56px;overflow-x:auto;scrollbar-width:none}
 .tabs .wrap::-webkit-scrollbar{display:none}
-.tab{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:rgba(255,255,255,.75);font:inherit;font-weight:700;font-size:13px;padding:6px 12px 6px 6px;border-radius:999px;cursor:pointer;white-space:nowrap}
-.tab img{width:30px;height:30px;border-radius:8px;object-fit:cover}
-.tab.on{background:#fff;color:#1B1714}
+.tab{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:rgba(255,255,255,.72);font:inherit;font-weight:700;font-size:13px;padding:5px 12px 5px 5px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.tab img{width:28px;height:28px;border-radius:6px;object-fit:cover}
+.tab.on{background:#fff;color:var(--ink)}
 .tabs .sp{flex:1}
-.jump{color:rgba(255,255,255,.7);text-decoration:none;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.jump{color:rgba(255,255,255,.66);text-decoration:none;font-size:12px;font-weight:600;padding:6px 9px;border-radius:7px;white-space:nowrap}
 .jump:hover{color:#fff;background:rgba(255,255,255,.08)}
 
-/* Héroe de marca */
-.hero{background:var(--hero);color:var(--heroFg);border-radius:22px;margin-top:22px;display:grid;grid-template-columns:200px 1fr;gap:26px;align-items:center;padding:22px;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.12)}
-.hero img{width:200px;height:200px;border-radius:18px;display:block;object-fit:cover;position:relative;z-index:1}
+/* Héroe */
+.hero{background:var(--hero);color:var(--heroFg);border-radius:16px;margin-top:22px;display:grid;grid-template-columns:168px 1fr auto;gap:26px;align-items:center;padding:20px 24px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:0;top:0;bottom:0;width:38%;background:linear-gradient(105deg,transparent 0 30%,rgba(255,255,255,.1) 30% 55%,rgba(255,255,255,.05) 55%);pointer-events:none}
+.hero img{width:168px;height:168px;border-radius:12px;display:block;object-fit:cover;position:relative;z-index:1}
 .hero .t{position:relative;z-index:1}
-.hero small{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
-.hero h2{font-size:clamp(26px,3.4vw,40px);font-weight:900;margin-top:6px;line-height:1.05}
-.hero p{margin-top:10px;font-size:14.5px;line-height:1.6;max-width:820px;opacity:.95}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.chip{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35)}
-body[data-b="kimby"] .chip{background:rgba(255,255,255,.45);border-color:rgba(122,75,0,.25)}
+.hero small{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+.hero h2{font-size:clamp(24px,3vw,36px);font-weight:800;margin-top:6px;line-height:1.08}
+.hero p{margin-top:10px;font-size:14px;line-height:1.65;max-width:780px;opacity:.96}
+.hero .side{position:relative;z-index:1;display:grid;gap:8px;min-width:190px}
+.hero .side div{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:9px 12px}
+body[data-b="kimby"] .hero .side div{background:rgba(255,255,255,.5);border-color:rgba(46,24,0,.15)}
+.hero .side small{display:block;font-size:9.5px;letter-spacing:.12em}
+.hero .side b{font-size:15px;font-weight:800}
 
 /* Selectores */
-.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-wrap:nowrap}
-.seg button{border:0;background:transparent;font:inherit;font-size:12px;font-weight:700;color:var(--muted);padding:7px 13px;border-radius:999px;cursor:pointer;white-space:nowrap}
-.seg button.on{background:var(--c1);color:#fff}
-.linebar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px}
-.linebar .lbl{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:8px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;flex-wrap:nowrap}
+.seg button{border:0;background:transparent;font:inherit;font-size:12px;font-weight:700;color:var(--muted);padding:7px 12px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--ink);color:#fff}
+.seg button:disabled{opacity:.35;cursor:default}
+.ctrl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ctrl .lbl{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ctrl .nt{font-size:12px;color:var(--muted);line-height:1.5;flex:1;min-width:220px}
+.scroll{overflow-x:auto;max-width:100%;scrollbar-width:thin}
 
 /* Secciones */
-.sec{display:flex;align-items:center;gap:12px;margin:34px 0 14px}
-.sec i{width:42px;height:42px;border-radius:12px;background:var(--c1);display:grid;place-items:center;flex:none}
-.sec i img{width:24px;height:24px;object-fit:contain;filter:brightness(0) invert(1)}
-.sec i svg{width:22px;height:22px;color:#fff}
-.sec h3{font-size:22px;font-weight:800}
-.sec .ln{flex:1;height:1px;background:rgba(0,0,0,.14)}
-.sec .sb{font-size:12.5px;color:rgba(0,0,0,.62);max-width:42%;text-align:right}
-.bar2{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.bar2 .nt{font-size:12px;color:var(--muted);max-width:640px;line-height:1.5}
+.sec{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:end;margin:42px 0 16px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.sec .no{grid-row:span 2;font-size:40px;font-weight:800;line-height:.9;color:var(--c1);letter-spacing:-.02em}
+.sec small{font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.sec h3{font-size:22px;font-weight:800;letter-spacing:-.005em}
+.sub2{display:flex;align-items:center;gap:10px;margin:26px 0 12px}
+.sub2 i{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:none;color:#fff}
+.sub2 i svg{width:18px;height:18px}
+.sub2 h4{font-size:16px;font-weight:800}
+.sub2 span{flex:1;height:1px;background:rgba(0,0,0,.12)}
+.sub2 em{font-style:normal;font-size:12px;color:var(--muted)}
 
-.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:18px}
-.kpi{background:var(--card);border-radius:16px;padding:15px 16px;border-top:4px solid var(--c1);box-shadow:0 1px 2px rgba(0,0,0,.04);display:flex;flex-direction:column}
-.kpi small{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.kpi b{font-size:24px;font-weight:800;margin-top:6px;line-height:1.1}
-.kpi span{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.4}
-.kpi:nth-child(even){border-top-color:var(--c2)}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.kpi{background:var(--card);border-radius:12px;padding:14px 16px;border:1px solid var(--line);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c1)}
+.kpi:nth-child(even)::before{background:var(--c2)}
+.kpi small{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.kpi b{font-size:23px;font-weight:800;margin-top:7px;line-height:1.1;color:var(--ink)}
+.kpi span{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.45}
 
 .grid{display:grid;gap:14px}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.card{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 1px 2px rgba(0,0,0,.04);display:flex;flex-direction:column;min-width:0}
-.card h4{font-size:15px;font-weight:800}
-.card .sub{font-size:12px;color:var(--muted);margin:4px 0 10px;line-height:1.45}
-.ch{position:relative;height:280px;flex:1}
-.ch.tall{height:320px}
-.ch.sm{height:230px}
-.mchips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
-.mchips button{border:1px solid var(--line);background:var(--card);font:inherit;font-size:12px;font-weight:700;color:var(--muted);padding:6px 12px;border-radius:999px;cursor:pointer}
-.mchips button.on{border-color:var(--c1);background:var(--c1);color:#fff}
-.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
-.mini div{background:var(--soft);border-radius:10px;padding:8px 10px}
+.mt{margin-top:14px}
+.card{background:var(--card);border-radius:12px;padding:18px;border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.card h4{font-size:14.5px;font-weight:800;color:var(--ink)}
+.card .sub{font-size:12px;color:var(--muted);margin:4px 0 12px;line-height:1.5}
+.ch{position:relative;height:300px;flex:1;min-height:300px}
+.ch.tall{height:340px}
+.ch.sm{height:260px;min-height:260px}
+.mchips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.mchips button{border:1px solid var(--line);background:var(--card);font:inherit;font-size:12px;font-weight:700;color:var(--muted);padding:6px 12px;border-radius:8px;cursor:pointer}
+.mchips button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.mini div{background:var(--soft);border-radius:8px;padding:8px 10px}
 .mini small{display:block;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .mini b{font-size:15px;font-weight:800}
 
 table.t{width:100%;border-collapse:collapse;font-size:12.5px}
-table.t th{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-align:right;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.t th{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;padding:9px 8px;border-bottom:2px solid var(--ink);white-space:nowrap;font-weight:700}
 table.t th:first-child,table.t td:first-child{text-align:left}
 table.t td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.t tbody tr.ck{cursor:pointer}
+table.t tbody tr.ck:hover td{background:var(--soft)}
+table.t tr.sel td{background:var(--tint);font-weight:700}
+table.t tr.tot td{font-weight:800;border-top:2px solid var(--ink);border-bottom:0}
+table.t td.mu{color:var(--muted)}
 .tw{overflow-x:auto}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:8px;vertical-align:middle}
 
-/* Plataforma FB vs IG */
+/* Objetivos */
+.objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.ob{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--oc)}
+.ob .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ob .hd b{font-size:15px;font-weight:800}
+.ob .hd span{font-size:11.5px;font-weight:700;color:var(--muted)}
+.ob .rol{font-size:12px;color:var(--muted);line-height:1.5}
+.ob .sh{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.ob .sh i{display:block;height:100%;background:var(--oc)}
+.ob .mm{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ob .mm div{background:var(--soft);border-radius:8px;padding:8px 10px}
+.ob .mm small{display:block;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ob .mm b{font-size:15px;font-weight:800}
+
+/* Plataformas */
 .vs{display:grid;gap:10px}
-.vs .r{display:grid;grid-template-columns:120px 1fr 1fr;gap:10px;align-items:center}
+.vs .r{display:grid;grid-template-columns:130px 1fr 1fr;gap:10px;align-items:center}
 .vs .r>span{font-size:12px;font-weight:700;color:var(--muted)}
-.vs .b{position:relative;height:30px;background:var(--soft);border-radius:8px;overflow:hidden}
-.vs .b i{position:absolute;left:0;top:0;bottom:0;border-radius:8px}
+.vs .b{position:relative;height:30px;background:var(--soft);border-radius:6px;overflow:hidden}
+.vs .b i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
 .vs .b em{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:800;font-size:12.5px}
 .vs .b.w em{color:#fff}
-.vs .hd{display:grid;grid-template-columns:120px 1fr 1fr;gap:10px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.vs .hd{display:grid;grid-template-columns:130px 1fr 1fr;gap:10px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
 .vs .hd span:nth-child(2){color:var(--fb)}.vs .hd span:nth-child(3){color:var(--ig)}
 
 /* Creativos */
 .cres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.cre{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
-.more{display:block;margin:14px auto 0;border:1px solid var(--c1);background:transparent;color:var(--c1);font:inherit;font-size:12.5px;font-weight:700;padding:8px 18px;border-radius:999px;cursor:pointer}
-.more:hover{background:var(--c1);color:#fff}
-.more[hidden]{display:none}
+.cre{border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
 .cre .th{position:relative;aspect-ratio:4/3;background:linear-gradient(160deg,var(--tint),#fff);display:grid;place-items:center;overflow:hidden}
-.cre .th img{background:var(--tint)}
 .cre .th .ph{padding:14px;text-align:center;font-size:11px;font-weight:800;color:var(--c3);letter-spacing:.04em;word-break:break-word}
 .cre .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.cre .rk{position:absolute;left:8px;top:8px;z-index:2;background:var(--c1);color:#fff;font-weight:800;font-size:11px;border-radius:999px;padding:3px 9px}
+.cre .rk{position:absolute;left:8px;top:8px;z-index:3;background:var(--ink);color:#fff;font-weight:800;font-size:11px;border-radius:6px;padding:3px 8px}
+.cre .play{position:absolute;left:50%;top:50%;z-index:3;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(0,0,0,.62);border:2px solid rgba(255,255,255,.9);display:grid;place-items:center;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.cre .play svg{width:22px;height:22px;margin-left:3px}
+.cre .play.yt{background:#E00000;border-color:#E00000;border-radius:14px;width:64px;height:44px;margin:-22px 0 0 -32px}
+.cre a.th{display:grid}
+.cre .tag{position:absolute;right:8px;top:8px;z-index:3;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.92);color:var(--ink);border-radius:6px;padding:3px 7px}
 .cre .bd{padding:10px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
-.cre .nm{font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--fg);word-break:break-word;line-height:1.3;min-height:2.6em}
+.cre .nm{font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--fg);word-break:break-word;line-height:1.35;min-height:2.7em}
 .cre .rw{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)}
 .cre .rw b{color:var(--fg)}
-.cre .pl{height:6px;border-radius:999px;background:var(--ig);overflow:hidden;margin-top:4px}
+.cre .pl{height:5px;border-radius:3px;background:var(--ig);overflow:hidden;margin-top:4px}
 .cre .pl i{display:block;height:100%;background:var(--fb)}
+.more{display:block;margin:16px auto 0;border:1px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;padding:9px 20px;border-radius:9px;cursor:pointer}
+.more:hover{background:var(--ink);color:#fff}
+.more[hidden]{display:none}
 
 /* Audiencia */
 .hb{display:grid;grid-template-columns:110px 1fr 44px;gap:8px;align-items:center;margin:6px 0;font-size:12px}
-.hb div{height:10px;background:var(--soft);border-radius:999px;overflow:hidden}
-.hb i{display:block;height:100%;background:var(--c1);border-radius:999px}
+.hb div{height:10px;background:var(--soft);border-radius:3px;overflow:hidden}
+.hb i{display:block;height:100%;background:var(--c1);border-radius:3px}
 .hb b{text-align:right}
-.gbar{display:flex;height:16px;border-radius:999px;overflow:hidden;margin:12px 0 8px}
+.gbar{display:flex;height:16px;border-radius:4px;overflow:hidden;margin:12px 0 8px}
 .gl{display:flex;justify-content:space-between;font-size:12.5px}
 
 /* Efectividad */
-.fx{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px}
-.funnel{display:flex;flex-direction:column;gap:8px;margin-top:6px}
-.fs{position:relative;border-radius:12px;padding:12px 14px;color:#fff;margin:0 auto;width:100%}
-.fs small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
-.fs b{font-size:20px;font-weight:800}
-.fs span{font-size:11.5px;opacity:.92;display:block;margin-top:2px}
-.fbig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.fbig div{background:var(--tint);border-radius:12px;padding:10px 12px}
-.fbig small{display:block;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c3)}
-.fbig b{font-size:18px;font-weight:800;color:var(--fg)}
-.formula{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.6;margin-top:12px;border-left:4px solid var(--c2)}
-.formula code{font-family:inherit;font-weight:800;color:var(--c3)}
+.what{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px}
+.what .card p{font-size:13px;line-height:1.7}
+.what .card p+p{margin-top:8px}
+.eq{background:var(--ink);color:#fff;border-radius:12px;padding:18px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.eq small{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.eq code{font-family:inherit;font-size:13px;font-weight:700;line-height:1.7}
+.eq code i{font-style:normal;color:#FFC501}
+.eq p{font-size:12px;line-height:1.6;color:rgba(255,255,255,.75)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.st{padding:16px 18px;position:relative;border-right:1px solid var(--line)}
+.st:last-child{border-right:0}
+.st:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:16px;height:16px;margin-top:-8px;background:var(--card);border-top:1px solid var(--line);border-right:1px solid var(--line);transform:rotate(45deg);z-index:2}
+.st small{display:block;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.st b{display:block;font-size:22px;font-weight:800;margin-top:6px;color:var(--ink)}
+.st span{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+.st em{display:inline-block;font-style:normal;font-size:11px;font-weight:800;color:var(--c1);background:var(--tint);border-radius:6px;padding:3px 7px;margin-top:8px}
+.comps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.cp{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.cp .w{display:flex;justify-content:space-between;align-items:center}
+.cp .w b{font-size:14px;font-weight:800}
+.cp .w span{font-size:11px;font-weight:800;color:#fff;background:var(--ink);border-radius:6px;padding:3px 8px}
+.cp code{font-family:inherit;font-size:12px;font-weight:700;color:var(--c3)}
+.cp .v{font-size:24px;font-weight:800;color:var(--ink);margin-top:4px}
+.cp p{font-size:12px;color:var(--muted);line-height:1.55}
+.res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.lg{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-bottom:8px}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.pill{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:3px 8px}
+.rigor{margin-top:14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:12px;padding:14px 18px}
+.rigor b{font-size:12.5px}
+.rigor ul{margin:8px 0 0;padding-left:18px}
+.rigor li{font-size:12px;color:var(--muted);line-height:1.6;margin:3px 0}
 
 /* Hallazgos */
 .finds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.fnd{background:#fff;border-radius:16px;padding:16px;border-left:5px solid var(--c);display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-.fnd small{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
-.fnd p{font-size:13px;line-height:1.6}
-.fnd .op{border-top:1px dashed var(--line);padding-top:8px;color:var(--muted);margin-top:auto}
-.fnd .op b{color:var(--c)}
+.fnd{background:var(--card);border-radius:12px;padding:16px;border:1px solid var(--line);border-top:4px solid var(--c);display:flex;flex-direction:column;gap:8px}
+.fnd small{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.fnd p{font-size:13px;line-height:1.65}
+.fnd .op{border-top:1px solid var(--line);padding-top:8px;color:var(--muted);margin-top:auto}
+.fnd .op b{color:var(--ink)}
 
-.notes{margin-top:26px;background:#fff;border-radius:16px;padding:14px 18px}
+.notes{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
 .notes summary{cursor:pointer;font-weight:800;font-size:13px}
 .notes li{font-size:12.5px;line-height:1.6;color:var(--muted);margin:4px 0}
-footer{margin:26px 0 36px;background:#fff;border-radius:16px;padding:16px 18px;display:flex;gap:12px;align-items:center;border-left:4px solid var(--c1)}
+footer{margin:22px 0 36px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:center;border-left:4px solid var(--ink)}
 footer svg{flex:none}
 footer p{font-size:12.5px;color:var(--muted);line-height:1.5}
 footer p b{color:var(--fg)}
 .hide{display:none!important}
-.ultra{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--c3);background:var(--tint);border-radius:999px;padding:5px 10px}
-.ultra i{width:14px;height:10px;border-radius:3px;background:repeating-linear-gradient(45deg,rgba(242,183,5,.55),rgba(242,183,5,.55) 3px,rgba(242,183,5,.2) 3px,rgba(242,183,5,.2) 6px)}
+.ultra{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--c3);background:var(--tint);border-radius:7px;padding:5px 10px}
+.ultra i{width:14px;height:10px;border-radius:2px;background:repeating-linear-gradient(45deg,rgba(227,168,0,.6),rgba(227,168,0,.6) 3px,rgba(227,168,0,.2) 3px,rgba(227,168,0,.2) 6px)}
 
-@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.cres{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:900px){.brands{grid-template-columns:1fr}.g2,.g3,.fx,.finds{grid-template-columns:1fr}.hero{grid-template-columns:1fr;text-align:left}.hero img{width:140px;height:140px}.sec .sb{display:none}}
-@media (max-width:640px){.wrap{padding:0 16px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cres{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi b{font-size:20px}.mini{grid-template-columns:repeat(2,minmax(0,1fr))}.vs .r,.vs .hd{grid-template-columns:86px 1fr 1fr}.ch{height:250px}.seg{overflow-x:auto;max-width:100%}.linebar{align-items:flex-start}.hb{grid-template-columns:92px 1fr 40px}.jump{display:none}.fbig{grid-template-columns:1fr}}
+@media (max-width:1180px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.cres{grid-template-columns:repeat(3,minmax(0,1fr))}.idx-h{display:none}.ir{grid-template-columns:40px minmax(0,1fr) repeat(2,minmax(0,1fr));row-gap:10px}.ir .m small{display:block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:2px}.ir .go{display:none}.hero{grid-template-columns:150px 1fr}.hero img{width:150px;height:150px}.hero .side{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:900px){.g2,.g3,.finds,.what,.comps{grid-template-columns:1fr}.res,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.st:nth-child(2){border-right:0}.st:nth-child(-n+2){border-bottom:1px solid var(--line)}.st:nth-child(2)::after{display:none}.hero{grid-template-columns:1fr}.hero img{width:120px;height:120px}.ir{grid-template-columns:34px minmax(0,1fr) minmax(0,1fr)}.ir .nm{grid-column:2/-1}.ir .m{grid-column:auto}.ir .n{grid-row:span 3}}
+@media (max-width:640px){.wrap{padding:0 16px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cres{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi b{font-size:19px}.vs .r,.vs .hd{grid-template-columns:86px 1fr 1fr}.ch,.ch.tall{height:260px;min-height:260px}.hb{grid-template-columns:92px 1fr 40px}.jump{display:none}.hero .side{grid-template-columns:repeat(2,minmax(0,1fr))}.sec .no{font-size:30px}.sec h3{font-size:18px}.res{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.st{border-right:0;border-bottom:1px solid var(--line)}.st::after{display:none}.ob .mm{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body data-b="kimby">
 <header class="cover" id="portada">
   <div class="wrap">
-    <div class="cover-top"><span class="um"><img src="img/logo_cccp_um.png" alt="CCCP UM"></span><span class="eyebrow">Informe anual · Enero a diciembre 2026</span></div>
-    <h1><span>Cargill Nicaragua</span>Pauta digital 2026</h1>
+    <div class="cover-top"><span class="um"><img src="img/logo_cccp_um.png" alt="CCCP UM"></span><span class="eyebrow">Informe anual de pauta digital · Enero a diciembre 2026</span></div>
+    <h1><span>Cargill Nicaragua</span>Pauta digital 2026: resultados y efectividad</h1>
     <p class="bajada" id="bajada"></p>
-    <div class="brands" id="brands"></div>
+    <nav class="idx" aria-label="Índice">
+      <div class="idx-h"><span>N.º</span><span>Marca</span><span>Alcance promedio mensual</span><span>Impresiones</span><span>Inversión</span><span>Efectividad (intención)</span><span></span></div>
+      <div id="brands"></div>
+    </nav>
   </div>
 </header>
 <nav class="tabs" aria-label="Marcas"><div class="wrap" id="tabs"></div></nav>
@@ -205,18 +269,18 @@ footer p b{color:var(--fg)}
     <summary>Notas sobre las cifras</summary>
     <ul>
       <li>Fuente: Meta Ads (Facebook e Instagram) y Google Ads (YouTube y Display) vía Dataslayer, del 1 de enero al <span id="hasta"></span> de 2026.</li>
-      <li>El alcance no se suma entre plataformas, meses ni días. El alcance anual es el alcance único del año que reporta Meta; el mensual es el alcance único de cada mes.</li>
-      <li>Las campañas se identifican por plataforma según su nombre (FB o IG). Las campañas que corren en ambas redes (me gusta, FB&amp;IG y las de interacción de julio a septiembre en Delicia) solo aparecen en la vista “Todas”.</li>
+      <li>El alcance no se suma entre plataformas, meses ni días. El alcance mensual es el número de usuarios únicos de cada mes; en la vista “Todo el año” se muestra el promedio de los meses con pauta. El alcance único anual (usuarios distintos en todo el año) se usa solo en el embudo de efectividad.</li>
+      <li>Las campañas se identifican por plataforma según su nombre (FB o IG). Las campañas que corren en ambas redes (me gusta, FB&amp;IG y las de interacción de julio a septiembre en Delicia) se muestran como “Ambas redes”.</li>
       <li>Kimby reporta clics totales (no hay métrica de clics en el enlace en su hoja). Tip-Top no reporta reproducciones de video en Meta; sus reproducciones corresponden a YouTube.</li>
       <li>Delicia: las consultas de la hoja excluyen las campañas de ULTRA (abril a septiembre), por eso en esos meses solo aparece la pauta de marca.</li>
       <li>Costo por interacción = inversión de las campañas de interacción ÷ sus interacciones. CPM = inversión ÷ impresiones × 1,000. Montos en USD.</li>
     </ul>
   </details>
-  <footer><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2" fill="none" stroke="#DD040D" stroke-width="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="#DD040D" stroke-width="2"/><circle cx="12" cy="15.5" r="1.4" fill="#DD040D"/></svg><p><b>Documento confidencial</b> · Elaborado por CCCP UM Nicaragua para Cargill. Prohibida su distribución sin autorización.</p></footer>
+  <footer><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2" fill="none" stroke="#141A24" stroke-width="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="#141A24" stroke-width="2"/><circle cx="12" cy="15.5" r="1.4" fill="#141A24"/></svg><p><b>Documento confidencial</b> · Elaborado por CCCP UM Nicaragua para Cargill. Prohibida su distribución sin autorización.</p></footer>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="datos.js?v=20261206a"></script>
+<script src="datos.js?v=20261207b"></script>
 <script>
 (() => {
 const D = window.CG;
@@ -233,16 +297,16 @@ const fechaL = (s) => +s.slice(8, 10) + ' de ' + mesDe(s);
 const lista = (a) => a.join(', ').replace(/, ([^,]*)$/, ' y $1');
 const MONTHS = Array.from({ length: 12 }, (_, i) => '2026-' + String(i + 1).padStart(2, '0'));
 const LOGO = { kimby: 'img/kimby.jpg', delicia: 'img/delicia.jpg', tiptop: 'img/tiptop.jpg' };
-const PAL = { kimby: ['#E2231A', '#E9A400', '#7A4B00', '#F7D774'], delicia: ['#D3001C', '#F2B705', '#5B0A14', '#F59AA6'], tiptop: ['#DD040D', '#FFC20E', '#222222', '#F7A1A5'] };
+const PAL = { kimby: ['#D8231A', '#E2A200', '#6B4300', '#F3D27A'], delicia: ['#C8001A', '#E3A800', '#55101A', '#F09AA4'], tiptop: ['#C9070D', '#F0A400', '#3A1A0E', '#F2A38E'] };
 const OBJ = { RCH: 'Alcance', ENG: 'Interacción', TRF: 'Tráfico', LKS: 'Me gusta', OTR: 'Otros' };
-const PLN = { FB: 'Facebook', IG: 'Instagram', FBIG: 'Ambas redes' };
 const hasta = D.actualizado;
 $('#hasta').textContent = fechaL(hasta);
+const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="#fff"/></svg>';
 
-Chart.defaults.font.family = 'Montserrat'; Chart.defaults.font.size = 11; Chart.defaults.color = '#6E6862';
+Chart.defaults.font.family = 'Montserrat'; Chart.defaults.font.size = 11; Chart.defaults.color = '#5F6672';
 Chart.defaults.plugins.legend.labels.boxWidth = 10; Chart.defaults.plugins.legend.labels.boxHeight = 10; Chart.defaults.plugins.legend.labels.usePointStyle = true;
-Chart.defaults.plugins.tooltip.backgroundColor = '#1B1714'; Chart.defaults.plugins.tooltip.padding = 10; Chart.defaults.plugins.tooltip.titleFont = { weight: '800' };
-Chart.defaults.maintainAspectRatio = false; Chart.defaults.animation = false;
+Chart.defaults.plugins.tooltip.backgroundColor = '#141A24'; Chart.defaults.plugins.tooltip.padding = 10; Chart.defaults.plugins.tooltip.titleFont = { weight: '800' };
+Chart.defaults.maintainAspectRatio = false; Chart.defaults.animation = false; Chart.defaults.layout.padding = { top: 6, right: 4 };
 
 // ---------- Agregación ----------
 const IDX = { reach: 3, imp: 4, eng: 5, cost: 6, clk: 7, vid: 8, thru: 9 };
@@ -250,10 +314,13 @@ const tot = (rows) => { const t = { imp: 0, eng: 0, cost: 0, clk: 0, vid: 0, thr
 const groupBy = (rows, key) => { const m = {}; rows.forEach((r) => { const k = key(r); (m[k] = m[k] || []).push(r); }); return m; };
 const byMonth = (rows) => { const g = groupBy(rows, (r) => r[0].slice(0, 7)); return Object.fromEntries(MONTHS.map((m) => [m, tot(g[m] || [])])); };
 const filt = (u, pl) => pl === 'all' ? u.dia : u.dia.filter((r) => r[1] === pl);
+const inPer = (rows) => state.per === 'all' ? rows : rows.filter((r) => r[0].startsWith(state.per));
 const dow = (s) => (new Date(s + 'T12:00:00').getDay() + 6) % 7;
 const reachMes = (u, pl) => pl === 'FB' ? u.mes.reach_fb : pl === 'IG' ? u.mes.reach_ig : u.mes.reach;
 const activos = (mo) => { const v = MONTHS.map((m) => mo[m].imp), avg = v.reduce((a, b) => a + b, 0) / 12; return MONTHS.filter((m) => mo[m].imp > avg * 0.02); };
 const genTot = (u) => u.dem.genero.reduce((a, x) => a + x[1], 0);
+const gsum = (rows, cols) => rows.reduce((a, r) => { Object.entries(cols).forEach(([k, i]) => { a[k] += r[i] || 0; }); return a; }, Object.fromEntries(Object.keys(cols).map((k) => [k, 0])));
+const YC = { uu: 2, imp: 3, cost: 4, clk: 5, vv: 6 }, GC = { uu: 2, imp: 3, cost: 4, clk: 5 };
 
 function stats(u) {
   const T = tot(u.dia), mo = byMonth(u.dia), act = activos(mo);
@@ -266,7 +333,9 @@ function stats(u) {
   const gt = genTot(u), G = Object.fromEntries(u.dem.genero.map((x) => [x[0], x[1] / gt]));
   const et = u.dem.edad.filter((x) => x[0] !== 'Unknown').reduce((a, x) => a + x[1], 0), E = Object.fromEntries(u.dem.edad.map((x) => [x[0], x[1] / et]));
   const reg = u.dem.region.filter((x) => x[0] !== 'Unknown').slice(0, 6).map((x) => [x[0].replace(' Department', '').replace('Región Autónoma del Atlántico Norte', 'RACCN').replace('Región Autónoma del Atlántico Sur', 'RACCS'), x[1] / gt]);
-  return { T, mo, act, P, O, er, ctr, cpm, vr, best, engR, trfR, dw, G, E, reg };
+  const rm = act.filter((m) => u.mes.reach[m]).map((m) => u.mes.reach[m]), reachAvg = rm.reduce((a, b) => a + b, 0) / (rm.length || 1);
+  const frAvg = act.filter((m) => u.mes.reach[m]).map((m) => mo[m].imp / u.mes.reach[m]).reduce((a, b, _, A) => a + b / A.length, 0);
+  return { T, mo, act, P, O, er, ctr, cpm, vr, best, engR, trfR, dw, G, E, reg, reachAvg, frAvg };
 }
 
 // ---------- Utilidades de gráficos ----------
@@ -274,203 +343,235 @@ let charts = [];
 const mk = (el, cfg) => { const c = new Chart(el, cfg); charts.push(c); return c; };
 const kill = () => { charts.forEach((c) => c.destroy()); charts = []; };
 const pal = () => PAL[state.b];
-const axisM = (title, cb) => ({ beginAtZero: true, grid: { color: '#EFEAE4' }, border: { display: false }, title: { display: !!title, text: title, font: { weight: '700' } }, ticks: { callback: cb || ((v) => F.M(v)) } });
-const axisR = (title, cb) => ({ beginAtZero: true, position: 'right', grid: { display: false }, border: { display: false }, title: { display: !!title, text: title, font: { weight: '700' } }, ticks: { callback: cb } });
+const axisM = (title, cb) => ({ beginAtZero: true, grace: '8%', grid: { color: 'rgba(20,26,36,.08)' }, border: { display: false }, title: { display: !!title, text: title, font: { weight: '700' } }, ticks: { callback: cb || ((v) => F.M(v)) } });
+const axisR = (title, cb) => ({ beginAtZero: true, grace: '8%', position: 'right', grid: { display: false }, border: { display: false }, title: { display: !!title, text: title, font: { weight: '700' } }, ticks: { callback: cb } });
 const xM = { grid: { display: false }, border: { display: false } };
 const ultraBand = {
   id: 'ultra', beforeDatasetsDraw(c, a, o) { if (!o || !o.on) return; const x = c.scales.x, ar = c.chartArea, ctx = c.ctx;
     const i0 = o.from, i1 = o.to, w = (x.getPixelForValue(1) - x.getPixelForValue(0)); const L = x.getPixelForValue(i0) - w / 2, R = x.getPixelForValue(i1) + w / 2;
-    ctx.save(); ctx.fillStyle = 'rgba(242,183,5,.13)'; ctx.fillRect(L, ar.top, R - L, ar.bottom - ar.top); ctx.fillStyle = '#8A6A00'; ctx.font = '700 10px Montserrat'; ctx.textAlign = 'center'; ctx.fillText('Periodo ULTRA', (L + R) / 2, ar.top + 11); ctx.restore(); } };
-Chart.register(ultraBand);
+    ctx.save(); ctx.fillStyle = 'rgba(227,168,0,.12)'; ctx.fillRect(L, ar.top, R - L, ar.bottom - ar.top); ctx.fillStyle = '#7A5C00'; ctx.font = '700 10px Montserrat'; ctx.textAlign = 'center'; ctx.fillText('Periodo ULTRA', (L + R) / 2, ar.top + 11); ctx.restore(); } };
+const baseLine = {
+  id: 'base', afterDatasetsDraw(c, a, o) { if (!o || o.y == null) return; const y = c.scales.y.getPixelForValue(o.y), ar = c.chartArea, ctx = c.ctx;
+    ctx.save(); ctx.strokeStyle = '#141A24'; ctx.lineWidth = 1.5; ctx.setLineDash([6, 4]); ctx.beginPath(); ctx.moveTo(ar.left, y); ctx.lineTo(ar.right, y); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#141A24'; ctx.font = '800 10px Montserrat'; ctx.textAlign = 'right'; ctx.fillText('BASE 100 = promedio del año', ar.right, y - 6); ctx.restore(); } };
+const valLabels = {
+  id: 'vals', afterDatasetsDraw(c, a, o) { if (!o || !o.on) return; const ctx = c.ctx; ctx.save(); ctx.font = '800 11px Montserrat'; ctx.textAlign = 'center'; ctx.fillStyle = '#141A24';
+    c.getDatasetMeta(o.ds || 0).data.forEach((el, i) => { const v = o.values[i]; if (v == null) return; const up = v >= 100; ctx.fillText(F.i(v), el.x, up ? el.y - 6 : el.y + 14); }); ctx.restore(); } };
+Chart.register(ultraBand, baseLine, valLabels);
 const ultraOpt = (b) => (b.ultra ? { on: true, from: MONTHS.indexOf(b.ultra[0]), to: MONTHS.indexOf(b.ultra[1]) } : { on: false });
 const tipNum = (fmt) => ({ callbacks: { label: (c) => ' ' + c.dataset.label + ': ' + fmt[c.dataset.yAxisID || 'y'](c.raw) } });
 
 // ---------- Estado ----------
-const state = { b: 'kimby', line: 0, pl: 'all', dm: 'imp' };
+const state = { b: 'kimby', line: 0, pl: 'all', dm: 'imp', per: 'all' };
 const brand = () => D.marcas.find((m) => m.id === state.b);
 const unit = () => brand().lineas[state.line] || brand().lineas[0];
 
-// ---------- Portada ----------
+// ---------- Portada e índice ----------
 const allS = Object.fromEntries(D.marcas.flatMap((m) => m.lineas).map((u) => [u.nombre, stats(u)]));
-const invMarca = (m) => m.lineas.reduce((a, u) => a + allS[u.nombre].T.cost + (u.yt ? u.yt.dia.reduce((s, r) => s + r[4], 0) + u.gdn.dia.reduce((s, r) => s + r[4], 0) : 0), 0);
-const impMarca = (m) => m.lineas.reduce((a, u) => a + allS[u.nombre].T.imp + (u.yt ? u.yt.dia.reduce((s, r) => s + r[3], 0) + u.gdn.dia.reduce((s, r) => s + r[3], 0) : 0), 0);
+const ytT = (u) => u.yt ? gsum(u.yt.dia, YC) : null, gdT = (u) => u.gdn ? gsum(u.gdn.dia, GC) : null;
+const invMarca = (m) => m.lineas.reduce((a, u) => a + allS[u.nombre].T.cost + (u.yt ? ytT(u).cost + gdT(u).cost : 0), 0);
+const impMarca = (m) => m.lineas.reduce((a, u) => a + allS[u.nombre].T.imp + (u.yt ? ytT(u).imp + gdT(u).imp : 0), 0);
 const totInv = D.marcas.reduce((a, m) => a + invMarca(m), 0), totImp = D.marcas.reduce((a, m) => a + impMarca(m), 0);
-$('#bajada').innerHTML = `Resultados del año de <b>Kimby</b> (pollo y embutido), <b>Delicia</b> y <b>Tip-Top</b> en Meta, YouTube y Display: <b>${F.M(totImp)}</b> impresiones con una inversión de <b>${F.usd0(totInv)}</b>, más el índice de efectividad de cada marca hacia la decisión de compra.`;
-$('#brands').innerHTML = D.marcas.map((m) => { const al = m.lineas.map((u) => F.M(u.alcance_anual)).join(' · ');
-  return `<button class="bcard" data-go="${m.id}"><img src="${LOGO[m.id]}" alt="${m.nombre}"><span><b>${m.nombre}</b><small>${m.id === 'kimby' ? 'Pollo y embutido · Meta' : m.id === 'delicia' ? 'Meta · Facebook e Instagram' : 'Meta, YouTube y Display'}</small><span class="st"><span><b>${al}</b>alcance anual</span><span><b>${F.M(impMarca(m))}</b>impresiones</span><span><b>${F.usd0(invMarca(m))}</b>inversión</span></span></span></button>`; }).join('');
-$('#tabs').innerHTML = D.marcas.map((m) => `<button class="tab" data-go="${m.id}"><img src="${LOGO[m.id]}" alt="">${m.nombre}</button>`).join('') + '<span class="sp"></span>'
-  + [['m-meta', 'Meta'], ['m-yt', 'YouTube'], ['m-gdn', 'Display'], ['m-efe', 'Efectividad'], ['m-hal', 'Hallazgos']].map(([h, t]) => `<a class="jump" data-j="${h}" href="#${h}">${t}</a>`).join('');
-document.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (!b) return; state.b = b.dataset.go; state.line = 0; state.pl = 'all'; render(); $('#panel').scrollIntoView({ behavior: 'smooth' }); });
+$('#bajada').innerHTML = `Lectura estratégica del año para <b>Kimby</b> (pollo y embutido), <b>Delicia</b> y <b>Tip-Top</b> en Meta, YouTube y Display: <b>${F.M(totImp)}</b> impresiones con una inversión de <b>${F.usd0(totInv)}</b>. Cada marca se presenta por separado con sus métricas generales, objetivos, plataformas y su índice de efectividad hacia la decisión de compra.`;
+$('#brands').innerHTML = D.marcas.map((m, k) => {
+  const al = m.lineas.length > 1 ? m.lineas.map((u) => `${u.nombre.replace('Kimby ', '')} ${F.M(allS[u.nombre].reachAvg)}`).join(' · ') : F.M(allS[m.lineas[0].nombre].reachAvg);
+  const ti = m.lineas.map((u) => `${m.lineas.length > 1 ? u.nombre.replace('Kimby ', '') + ' ' : ''}${F.p(allS[u.nombre].T.clk / u.alcance_anual)}`).join(' · ');
+  return `<button class="ir" data-go="${m.id}"><span class="n">0${k + 1}</span><span class="nm"><img src="${LOGO[m.id]}" alt="${m.nombre}"><span><b>${m.nombre}</b><small>${m.id === 'kimby' ? 'Pollo y embutido · Meta' : m.id === 'delicia' ? 'Meta · Facebook e Instagram' : 'Meta, YouTube y Display'}</small></span></span>
+    <span class="m"><small>Alcance promedio mensual</small><b class="num">${al}</b><em>usuarios únicos por mes en Meta</em></span><span class="m"><small>Impresiones</small><b class="num">${F.M(impMarca(m))}</b><em>${m.id === 'tiptop' ? 'Meta, YouTube y Display' : 'Facebook e Instagram'}</em></span><span class="m"><small>Inversión</small><b class="num">${F.usd0(invMarca(m))}</b><em>enero a diciembre</em></span><span class="m"><small>Efectividad (intención)</small><b class="num">${ti}</b><em>de usuarios con clic</em></span><span class="go">Ver informe →</span></button>`; }).join('');
+const JUMPS = [['m-gen', 'Métricas'], ['m-gra', 'Gráficos'], ['m-obj', 'Objetivos'], ['m-pla', 'Plataformas'], ['m-efe', 'Efectividad'], ['m-hal', 'Hallazgos']];
+$('#tabs').innerHTML = D.marcas.map((m) => `<button class="tab" data-go="${m.id}"><img src="${LOGO[m.id]}" alt="">${m.nombre}</button>`).join('') + '<span class="sp"></span>' + JUMPS.map(([h, t]) => `<a class="jump" href="#${h}">${t}</a>`).join('');
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (!b) return; state.b = b.dataset.go; state.line = 0; state.pl = 'all'; state.per = 'all'; render(); $('#panel').scrollIntoView({ behavior: 'smooth' }); });
 
 // ---------- Panel de marca ----------
-const SECI = { meta: '<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M2.5 15.2c0-4.3 2.2-8.7 4.9-8.7 2.4 0 4 3 6.1 6.6 1.9 3.3 3.1 4.9 4.7 4.9 1.7 0 2.8-1.7 2.8-4.4 0-3.8-1.9-7.1-4.4-7.1-2.2 0-3.7 2.4-5.7 5.9C9.1 15.9 7.9 18 5.8 18c-2 0-3.3-1.1-3.3-2.8z"/></svg>', yt: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>',
-  gdn: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 14l3-3 2 2 3-4 2 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 21h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>', sum: '<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
-  efe: '<svg viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>', hal: '<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' };
-const sec = (id, ic, t, sb) => `<div class="sec" id="${id}"><i>${SECI[ic]}</i><h3>${t}</h3><span class="ln"></span><span class="sb">${sb || ''}</span></div>`;
+const ICO = { meta: '<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M2.5 15.2c0-4.3 2.2-8.7 4.9-8.7 2.4 0 4 3 6.1 6.6 1.9 3.3 3.1 4.9 4.7 4.9 1.7 0 2.8-1.7 2.8-4.4 0-3.8-1.9-7.1-4.4-7.1-2.2 0-3.7 2.4-5.7 5.9C9.1 15.9 7.9 18 5.8 18c-2 0-3.3-1.1-3.3-2.8z"/></svg>', yt: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>',
+  gdn: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 14l3-3 2 2 3-4 2 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 21h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' };
+const sec = (id, no, eye, t) => `<div class="sec" id="${id}"><span class="no">${no}</span><small>${eye}</small><h3>${t}</h3></div>`;
+const sub2 = (ic, col, t, em) => `<div class="sub2"><i style="background:${col}">${ICO[ic]}</i><h4>${t}</h4><span></span><em>${em || ''}</em></div>`;
+const isVid = (n) => /VID|REEL|VIDEO|PPV|_REEL/i.test(n);
 
 function render() {
   Object.assign(NB, NB0);
-  kill();
+  kill(); genCharts = []; dayChart = null; vsChart = null;
   document.body.dataset.b = state.b;
   document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('on', t.dataset.go === state.b));
-  const b = brand(), u = unit(), S = allS[u.nombre], tt = b.id === 'tiptop';
-  document.querySelectorAll('.jump').forEach((a) => a.classList.toggle('hide', !tt && /yt|gdn/.test(a.dataset.j)));
-  const yt = u.yt, gdn = u.gdn;
-  const Y = yt ? yt.dia.reduce((a, r) => (a.uu += r[2], a.imp += r[3], a.cost += r[4], a.clk += r[5], a.vv += r[6], a), { uu: 0, imp: 0, cost: 0, clk: 0, vv: 0 }) : null;
-  const G = gdn ? gdn.dia.reduce((a, r) => (a.uu += r[2], a.imp += r[3], a.cost += r[4], a.clk += r[5], a), { uu: 0, imp: 0, cost: 0, clk: 0 }) : null;
-  const T = S.T, frecA = T.imp / u.alcance_anual;
-  const per = `${MESL[+S.act[0].slice(5) - 1]} a ${fechaL(hasta)}`;
-
+  const b = brand(), u = unit(), S = allS[u.nombre], tt = b.id === 'tiptop', T = S.T;
+  const Y = ytT(u), G = gdT(u);
   const lead = b.id === 'kimby'
-    ? `Kimby trabaja dos líneas con campañas separadas por plataforma en Meta. <b>${u.nombre}</b> alcanzó <b>${F.i(u.alcance_anual)}</b> usuarios únicos en el año, con <b>${F.M(T.imp)}</b> impresiones, <b>${F.M(T.eng)}</b> interacciones y una inversión de <b>${F.usd0(T.cost)}</b>.`
+    ? `Kimby opera dos líneas con campañas separadas por plataforma en Meta. <b>${u.nombre}</b> llegó en promedio a <b>${F.i(S.reachAvg)}</b> usuarios únicos cada mes, con <b>${F.M(T.imp)}</b> impresiones, <b>${F.M(T.eng)}</b> interacciones y una inversión de <b>${F.usd0(T.cost)}</b>.`
     : b.id === 'delicia'
-      ? `Delicia alcanzó <b>${F.i(u.alcance_anual)}</b> usuarios únicos en Facebook e Instagram, con <b>${F.M(T.imp)}</b> impresiones y <b>${F.M(T.eng)}</b> interacciones. De abril a septiembre la marca convivió con la campaña de ULTRA, que se reporta por separado.`
-      : `Tip-Top combinó Meta, YouTube y Display: <b>${F.i(u.alcance_anual)}</b> usuarios únicos en Meta, <b>${F.M(Y.vv)}</b> reproducciones en YouTube y <b>${F.M(G.clk)}</b> clics en Display, sobre <b>${F.M(T.imp + Y.imp + G.imp)}</b> impresiones en total.`;
-
-  const kp = tt
-    ? [['Alcance', F.i(u.alcance_anual), `usuarios únicos en Meta · frecuencia ${F.d1(frecA)}`], ['Impresiones', F.M(T.imp + Y.imp + G.imp), `Meta ${F.M(T.imp)} · YouTube ${F.M(Y.imp)} · Display ${F.M(G.imp)}`],
-      ['Interacciones', F.i(T.eng), `${F.p(T.eng / T.imp)} de las impresiones en Meta`], ['Reproducciones de video', F.i(Y.vv), `YouTube · ${F.p(Y.vv / Y.imp)} de tasa de vista`],
-      ['Clics en el enlace', F.i(T.clk + G.clk + Y.clk), `Meta ${F.M(T.clk)} · Display ${F.M(G.clk)} · YouTube ${F.M(Y.clk)}`], ['Inversión total', F.usd0(T.cost + Y.cost + G.cost), `Meta ${F.usd0(T.cost)} · YouTube ${F.usd0(Y.cost)} · Display ${F.usd0(G.cost)}`]]
-    : [['Alcance', F.i(u.alcance_anual), `usuarios únicos en el año · frecuencia ${F.d1(frecA)}`], ['Impresiones', F.i(T.imp), `CPM ${F.usd2(S.cpm(T))}`], ['Interacciones', F.i(T.eng), `${F.p(T.eng / T.imp)} de las impresiones`],
-      ['Reproducciones de video', F.i(T.vid), `${F.i(T.thru)} vistas completas (ThruPlay)`], [u.clics, F.i(T.clk), `CTR ${F.p2(T.clk / T.imp)}`], ['Inversión total', F.usd0(T.cost), `${S.act.length} meses con pauta`]];
-
-  const lineSel = b.lineas.length > 1 ? `<div class="linebar"><div><span class="lbl">Línea</span><div class="seg" id="segLine">${b.lineas.map((x, i) => `<button data-i="${i}" class="${i === state.line ? 'on' : ''}">${x.nombre}</button>`).join('')}</div></div></div>` : '';
-  const cmpKimby = b.lineas.length > 1 ? `<section class="card" style="margin-top:14px"><h4>Pollo y embutido lado a lado</h4><p class="sub">Cada línea con su propio alcance único (no se suman porque comparten usuarios).</p><div class="tw"><table class="t"><thead><tr><th>Línea</th><th>Alcance anual</th><th>Impresiones</th><th>Frecuencia</th><th>Interacciones</th><th>% interacción</th><th>Reproducciones</th><th>Clics</th><th>CPM</th><th>Inversión</th></tr></thead><tbody>${b.lineas.map((x, i) => { const s = allS[x.nombre], t = s.T; return `<tr><td><span class="dot" style="background:${pal()[i]}"></span><b>${x.nombre}</b></td><td>${F.i(x.alcance_anual)}</td><td>${F.i(t.imp)}</td><td>${F.d1(t.imp / x.alcance_anual)}</td><td>${F.i(t.eng)}</td><td>${F.p(t.eng / t.imp)}</td><td>${F.i(t.vid)}</td><td>${F.i(t.clk)}</td><td>${F.usd2(s.cpm(t))}</td><td>${F.usd0(t.cost)}</td></tr>`; }).join('')}</tbody></table></div></section>` : '';
-
+      ? `Delicia llegó en promedio a <b>${F.i(S.reachAvg)}</b> usuarios únicos cada mes en Facebook e Instagram, con <b>${F.M(T.imp)}</b> impresiones y <b>${F.M(T.eng)}</b> interacciones. De abril a septiembre la marca convivió con la campaña de ULTRA, que se reporta por separado.`
+      : `Tip-Top integró Meta, YouTube y Display: <b>${F.i(S.reachAvg)}</b> usuarios únicos promedio por mes en Meta, <b>${F.M(Y.vv)}</b> reproducciones en YouTube y <b>${F.M(G.clk)}</b> clics en Display, sobre <b>${F.M(T.imp + Y.imp + G.imp)}</b> impresiones en total.`;
+  const side = [['Inversión', F.usd0(T.cost + (Y ? Y.cost + G.cost : 0))], ['Meses con pauta', S.act.length], ['Alcance prom. mensual', F.M(S.reachAvg)], ['Canales', tt ? 'Meta · YouTube · Display' : 'Facebook · Instagram']];
+  const lineSel = b.lineas.length > 1 ? `<div class="ctrl" style="margin:16px 0 0"><span class="lbl">Línea</span><div class="seg" id="segLine">${b.lineas.map((x, i) => `<button data-i="${i}" class="${i === state.line ? 'on' : ''}">${x.nombre}</button>`).join('')}</div><span class="nt">Cada línea se analiza por separado; sus alcances no se suman porque comparten usuarios.</span></div>` : '';
+  const months = S.act;
+  const perSeg = `<div class="seg scroll" id="segPer"><button data-m="all" class="${state.per === 'all' ? 'on' : ''}">Todo el año</button>${MONTHS.map((m, i) => `<button data-m="${m}" ${months.includes(m) ? '' : 'disabled'} class="${state.per === m ? 'on' : ''}">${MES[i]}</button>`).join('')}</div>`;
   const plSeg = `<div class="seg" id="segPl">${[['all', 'Todas'], ['FB', 'Facebook'], ['IG', 'Instagram']].map(([k, t]) => `<button data-p="${k}" class="${state.pl === k ? 'on' : ''}">${t}</button>`).join('')}</div>`;
   const ultra = b.ultra ? '<span class="ultra"><i></i>Abril a septiembre: periodo de ULTRA (pauta reportada por separado)</span>' : '';
+  const cmpKimby = b.lineas.length > 1 ? `<section class="card mt"><h4>Pollo y embutido lado a lado</h4><p class="sub">Resultados del año de cada línea. El alcance se muestra como promedio mensual de usuarios únicos.</p><div class="tw"><table class="t"><thead><tr><th>Línea</th><th>Alcance prom. mensual</th><th>Frecuencia mensual</th><th>Impresiones</th><th>Interacciones</th><th>% interacción</th><th>Reproducciones</th><th>Clics</th><th>CPM</th><th>Inversión</th></tr></thead><tbody>${b.lineas.map((x, i) => { const s = allS[x.nombre], t = s.T; return `<tr><td><span class="dot" style="background:${pal()[i]}"></span><b>${x.nombre}</b></td><td>${F.i(s.reachAvg)}</td><td>${F.d1(s.frAvg)}</td><td>${F.i(t.imp)}</td><td>${F.i(t.eng)}</td><td>${F.p(t.eng / t.imp)}</td><td>${F.i(t.vid)}</td><td>${F.i(t.clk)}</td><td>${F.usd2(s.cpm(t))}</td><td>${F.usd0(t.cost)}</td></tr>`; }).join('')}</tbody></table></div></section>` : '';
 
   $('#panel').innerHTML = `
-  <section class="hero" id="m-top"><img src="${LOGO[b.id]}" alt="${b.nombre}"><div class="t"><small>Informe anual 2026 · ${per}</small><h2>${b.id === 'kimby' ? u.nombre : b.nombre}</h2><p>${lead}</p>
-    <div class="chips">${(tt ? ['Facebook', 'Instagram', 'YouTube', 'Display'] : ['Facebook', 'Instagram']).map((x) => `<span class="chip">${x}</span>`).join('')}<span class="chip">Campañas separadas por plataforma</span></div></div></section>
+  <section class="hero" id="m-top"><img src="${LOGO[b.id]}" alt="${b.nombre}"><div class="t"><small>Informe anual 2026 · enero a ${fechaL(hasta)}</small><h2>${b.id === 'kimby' ? u.nombre : b.nombre}</h2><p>${lead}</p></div>
+    <div class="side">${side.map(([a, v]) => `<div><small>${a}</small><b>${v}</b></div>`).join('')}</div></section>
   ${lineSel}
-  ${sec('m-sum', 'sum', 'Métricas globales', 'Acumulado del año')}
-  <div class="kpis" style="margin-top:0">${kp.map(([a, v, s]) => `<div class="kpi"><small>${a}</small><b class="num">${v}</b><span>${s}</span></div>`).join('')}</div>
+
+  ${sec('m-gen', '01', 'Resultados del periodo', 'Métricas generales')}
+  <div class="ctrl"><span class="lbl">Periodo</span>${perSeg}<span class="nt" id="perNt"></span></div>
+  <div class="kpis" id="kpis"></div>
+  <section class="card mt"><h4>Resultados por mes</h4><p class="sub">Alcance y frecuencia son los de cada mes (no se suman entre meses); el resto se acumula por día. En la fila del año, alcance y frecuencia (*) son el promedio mensual. Toca un mes para filtrar las métricas, los objetivos y las plataformas.</p><div class="tw"><table class="t" id="tMes"></table></div></section>
   ${cmpKimby}
 
-  ${sec('m-meta', 'meta', 'Meta · Facebook e Instagram', 'Rendimiento diario y mensual por plataforma')}
-  <div class="bar2"><div>${plSeg}</div><p class="nt">${ultra || 'La vista “Todas” incluye además las campañas que corren en ambas redes.'}</p></div>
+  ${sec('m-gra', '02', 'Comportamiento del año', 'Gráficos generales')}
+  <div class="ctrl"><span class="lbl">Red</span>${plSeg}<span class="nt">${ultra || 'La vista “Todas” incluye las campañas que corren en ambas redes.'}</span></div>
   <section class="card"><h4>Comportamiento por día</h4><p class="sub" id="dsub"></p><div class="mchips" id="dmet">${[['reach', 'Alcance'], ['imp', 'Impresiones'], ['vid', 'Reproducciones de video'], ['eng', 'Interacciones'], ['clk', u.clics]].filter(([k]) => k !== 'vid' || u.video).map(([k, t]) => `<button data-m="${k}" class="${state.dm === k ? 'on' : ''}">${t}</button>`).join('')}</div><div class="ch tall"><canvas id="cDay"></canvas></div></section>
-  <div class="grid g2" style="margin-top:14px">
-    <section class="card"><h4>Alcance vs impresiones</h4><p class="sub">Alcance único de cada mes frente a las impresiones; la frecuencia es la relación entre ambas.</p><div class="ch"><canvas id="cRI"></canvas></div></section>
+  <section class="card mt"><h4>Alcance mensual vs impresiones</h4><p class="sub">Usuarios únicos de cada mes frente a las impresiones entregadas; la frecuencia es la relación entre ambas.</p><div class="ch"><canvas id="cRI"></canvas></div></section>
+  <div class="grid g2 mt">
     <section class="card"><h4>Impresiones vs CPM</h4><p class="sub">Volumen mensual de impresiones y su costo por mil.</p><div class="ch"><canvas id="cIC"></canvas></div></section>
     <section class="card"><h4>Interacciones vs costo por interacción</h4><p class="sub">Campañas de interacción: volumen mensual y costo de cada interacción.</p><div class="ch"><canvas id="cEC"></canvas></div></section>
-    <section class="card"><h4>Inversión por objetivo</h4><p class="sub">Cómo se distribuyó el presupuesto de cada mes entre objetivos de campaña.</p><div class="ch"><canvas id="cInv"></canvas></div></section>
-    <section class="card"><h4>Facebook vs Instagram</h4><p class="sub">Indicadores del año de las campañas de cada red.</p><div class="vs" id="vs"></div></section>
-    <section class="card"><h4>Día de la semana</h4><p class="sub">Tasa de interacción de las campañas de interacción y CTR del total, por día.</p><div class="ch sm"><canvas id="cDow"></canvas></div></section>
   </div>
-  <section class="card" style="margin-top:14px"><h4>Rendimiento por objetivo</h4><p class="sub">Qué aportó cada tipo de campaña en el año.</p><div class="tw"><table class="t" id="tObj"></table></div></section>
-  <section class="card" style="margin-top:14px"><h4>Creativos del año</h4><p class="sub" id="cresSub"></p><div class="cres" id="cres"></div><button type="button" class="more" id="mCre" hidden></button></section>
-  <div class="grid g3" style="margin-top:14px">
-    <section class="card"><h4>Género</h4><p class="sub">Alcance único del año.</p><div id="aG"></div></section>
+  <div class="grid g2 mt">
+    <section class="card"><h4>${tt ? 'Inversión mensual por canal' : 'Inversión mensual y CPM'}</h4><p class="sub">${tt ? 'Cómo se repartió el presupuesto de cada mes entre Meta, YouTube y Display.' : 'Ritmo de inversión del año y el costo por mil resultante.'}</p><div class="ch"><canvas id="cCan"></canvas></div></section>
+    <section class="card"><h4>Día de la semana</h4><p class="sub">Tasa de interacción de las campañas de interacción y CTR del total, por día.</p><div class="ch"><canvas id="cDow"></canvas></div></section>
+  </div>
+  <div class="grid g3 mt">
+    <section class="card"><h4>Género</h4><p class="sub">Distribución del alcance del año.</p><div id="aG"></div></section>
     <section class="card"><h4>Edad</h4><p class="sub">Participación en el alcance.</p><div id="aE"></div></section>
     <section class="card"><h4>Región · top 6</h4><p class="sub">Participación en el alcance.</p><div id="aR"></div></section>
   </div>
 
+  ${sec('m-obj', '03', 'Rol de cada campaña', `Objetivos de ${b.nombre}`)}
+  <p class="sub" id="objNt" style="font-size:12.5px;color:var(--muted);margin:-4px 0 12px;line-height:1.6"></p>
+  <div class="objs" id="objs"></div>
+  <div class="grid g2 mt">
+    <section class="card"><h4>Inversión mensual por objetivo</h4><p class="sub">Cómo se distribuyó el presupuesto de cada mes entre objetivos de campaña.</p><div class="ch"><canvas id="cInv"></canvas></div></section>
+    <section class="card"><h4>Resultado principal por objetivo</h4><p class="sub">Impresiones de alcance, interacciones y clics de cada mes, según el rol de cada campaña.</p><div class="ch"><canvas id="cObR"></canvas></div></section>
+  </div>
+  <section class="card mt"><h4>Rendimiento por objetivo</h4><p class="sub" id="tObjSub"></p><div class="tw"><table class="t" id="tObj"></table></div></section>
+
+  ${sec('m-pla', '04', 'Desempeño por canal', `Plataformas de ${b.nombre}`)}
+  ${sub2('meta', '#0866FF', 'Meta · Facebook e Instagram', 'Campañas separadas por red')}
+  <div class="grid g2">
+    <section class="card"><h4>Facebook vs Instagram</h4><p class="sub" id="vsSub"></p><div class="vs" id="vs"></div></section>
+    <section class="card"><h4>Impresiones mensuales por red</h4><p class="sub">Peso de cada red en la entrega de cada mes.</p><div class="ch"><canvas id="cNet"></canvas></div></section>
+  </div>
+  <section class="card mt"><h4>Creativos del año</h4><p class="sub" id="cresSub"></p><div class="cres" id="cres"></div><button type="button" class="more" id="mCre" hidden></button></section>
   ${tt ? `
-  ${sec('m-yt', 'yt', 'YouTube', 'Reproducciones, costo y usuarios únicos')}
-  <div class="kpis" style="margin-top:0">${[['Impresiones', F.i(Y.imp), `CPM ${F.usd2(Y.cost / Y.imp * 1000)}`], ['Reproducciones', F.i(Y.vv), `${F.p(Y.vv / Y.imp)} de tasa de vista`], ['Costo por vista', F.usd(Y.cost / Y.vv), 'promedio del periodo'], ['Clics', F.i(Y.clk), `CTR ${F.p2(Y.clk / Y.imp)}`], ['Usuarios únicos', F.M(Math.max(...Object.values(yt.mes.usuarios))), 'mejor mes del periodo'], ['Inversión', F.usd0(Y.cost), `desde ${fechaL(yt.dia[0][0])}`]].map(([a, v, s]) => `<div class="kpi"><small>${a}</small><b class="num">${v}</b><span>${s}</span></div>`).join('')}</div>
-  <div class="grid g2" style="margin-top:14px">
+  ${sub2('yt', '#E00000', 'YouTube', 'Reproducciones, costo y usuarios únicos')}
+  <div class="kpis" id="kYt"></div>
+  <div class="grid g2 mt">
     <section class="card"><h4>Reproducciones vs costo por vista</h4><p class="sub">Vistas mensuales y su costo.</p><div class="ch"><canvas id="cYV"></canvas></div></section>
     <section class="card"><h4>Impresiones vs CPM</h4><p class="sub">Volumen mensual y costo por mil en YouTube.</p><div class="ch"><canvas id="cYI"></canvas></div></section>
   </div>
-  <section class="card" style="margin-top:14px"><h4>Usuarios únicos por día</h4><p class="sub">Usuarios únicos diarios que reporta Google Ads (no se suman entre días).</p><div class="ch"><canvas id="cYU"></canvas></div></section>
-  <section class="card" style="margin-top:14px"><h4>Videos del año</h4><p class="sub">Todos los videos pautados en YouTube, ordenados por reproducciones. Tasa de vista = reproducciones ÷ impresiones de cada video.</p><div class="cres" id="ytv"></div><button type="button" class="more" id="mYt" hidden></button></section>
+  <section class="card mt"><h4>Usuarios únicos por día</h4><p class="sub">Usuarios únicos diarios que reporta Google Ads (no se suman entre días).</p><div class="ch"><canvas id="cYU"></canvas></div></section>
+  <section class="card mt"><h4>Videos del año</h4><p class="sub">Todos los videos pautados en YouTube con el nombre que tienen en el canal, ordenados por reproducciones. Tasa de vista = reproducciones ÷ impresiones.</p><div class="cres" id="ytv"></div><button type="button" class="more" id="mYt" hidden></button></section>
 
-  ${sec('m-gdn', 'gdn', 'Display (GDN)', 'Impresiones, clics y usuarios únicos')}
-  <div class="kpis" style="margin-top:0">${[['Impresiones', F.i(G.imp), `CPM ${F.usd2(G.cost / G.imp * 1000)}`], ['Clics', F.i(G.clk), `CTR ${F.p2(G.clk / G.imp)}`], ['Costo por clic', F.usd(G.cost / G.clk), 'promedio del periodo'], ['Usuarios únicos', F.M(Math.max(...Object.values(gdn.mes.usuarios))), 'mejor mes del periodo'], ['Frecuencia', F.d1(Object.values(gdn.mes.frec).reduce((a, b) => a + b, 0) / Object.values(gdn.mes.frec).filter(Boolean).length), 'promedio mensual'], ['Inversión', F.usd0(G.cost), `desde ${fechaL(gdn.dia[0][0])}`]].map(([a, v, s]) => `<div class="kpi"><small>${a}</small><b class="num">${v}</b><span>${s}</span></div>`).join('')}</div>
-  <div class="grid g2" style="margin-top:14px">
+  ${sub2('gdn', '#1E9E73', 'Display (GDN)', 'Impresiones, clics y usuarios únicos')}
+  <div class="kpis" id="kGd"></div>
+  <div class="grid g2 mt">
     <section class="card"><h4>Impresiones vs clics</h4><p class="sub">Volumen mensual y clics generados.</p><div class="ch"><canvas id="cGI"></canvas></div></section>
     <section class="card"><h4>Clics vs costo</h4><p class="sub">Clics mensuales frente a la inversión; el costo por clic va en el detalle.</p><div class="ch"><canvas id="cGC"></canvas></div></section>
   </div>
-  <section class="card" style="margin-top:14px"><h4>Usuarios únicos por día</h4><p class="sub">Usuarios únicos diarios de Display (no se suman entre días).</p><div class="ch"><canvas id="cGU"></canvas></div></section>
-  <section class="card" style="margin-top:14px"><h4>Banners del año</h4><p class="sub">Todos los banners de Display, ordenados por impresiones, con el CTR de cada uno.</p><div class="cres" id="gban"></div><button type="button" class="more" id="mGb" hidden></button></section>` : ''}
+  <section class="card mt"><h4>Usuarios únicos por día</h4><p class="sub">Usuarios únicos diarios de Display (no se suman entre días).</p><div class="ch"><canvas id="cGU"></canvas></div></section>
+  <section class="card mt"><h4>Banners del año</h4><p class="sub">Todos los banners de Display, ordenados por impresiones, con el CTR de cada uno.</p><div class="cres" id="gban"></div><button type="button" class="more" id="mGb" hidden></button></section>` : ''}
 
-  ${sec('m-efe', 'efe', 'Efectividad hacia la compra', 'Índice anual y mensual')}
-  <div class="fx">
-    <section class="card"><h4>Embudo del año</h4><p class="sub">Del usuario alcanzado a la intención de compra (clic hacia receta, tienda o perfil).</p><div class="funnel" id="fun"></div><div class="fbig" id="fbig"></div></section>
-    <section class="card"><h4>Índice de efectividad (IEC) por mes</h4><p class="sub">Base 100 = promedio del año. Arriba de 100 el mes acercó más usuarios a la compra por cada dólar.</p><div class="ch tall"><canvas id="cIEC"></canvas></div>
-      <div class="formula"><code>IEC mensual = 100 × [ 0.5 × (TI mes ÷ TI año) + 0.3 × (TC mes ÷ TC año) + 0.2 × (CPM año ÷ CPM mes) ]</code><br><b>TI</b> (tasa de intención) = ${u.clics.toLowerCase()} ÷ alcance único · <b>TC</b> (tasa de consideración) = interacciones ÷ alcance único · cada componente se limita a 2 veces el promedio para que un mes atípico no distorsione el índice.</div></section>
-  </div>
+  ${sec('m-efe', '05', 'De la exposición a la decisión de compra', 'Efectividad de la pauta')}
+  <div id="efe"></div>
 
-  ${sec('m-hal', 'hal', 'Hallazgos estratégicos', 'Insumos para creatividad, pauta y momentos de consumo')}
+  ${sec('m-hal', '06', 'Insumos para creatividad, pauta y momentos de consumo', 'Hallazgos estratégicos')}
   <div class="finds" id="finds"></div>`;
 
-  // Listeners
-  const sl = $('#segLine'); if (sl) sl.addEventListener('click', (e) => { const x = e.target.closest('button'); if (!x) return; state.line = +x.dataset.i; render(); });
-  $('#segPl').addEventListener('click', (e) => { const x = e.target.closest('button'); if (!x) return; state.pl = x.dataset.p; $('#segPl').querySelectorAll('button').forEach((y) => y.classList.toggle('on', y === x)); drawMeta(); });
+  const sl = $('#segLine'); if (sl) sl.addEventListener('click', (e) => { const x = e.target.closest('button'); if (!x) return; state.line = +x.dataset.i; state.per = 'all'; render(); });
+  $('#segPl').addEventListener('click', (e) => { const x = e.target.closest('button'); if (!x) return; state.pl = x.dataset.p; $('#segPl').querySelectorAll('button').forEach((y) => y.classList.toggle('on', y === x)); drawGen(); });
   $('#dmet').addEventListener('click', (e) => { const x = e.target.closest('button'); if (!x) return; state.dm = x.dataset.m; $('#dmet').querySelectorAll('button').forEach((y) => y.classList.toggle('on', y === x)); drawDay(); });
+  $('#segPer').addEventListener('click', (e) => { const x = e.target.closest('button'); if (!x || x.disabled) return; setPer(x.dataset.m); });
   if (!u.video && state.dm === 'vid') state.dm = 'imp';
 
-  drawMeta(); drawAud(); drawCre(); drawEfe(); drawFinds();
+  drawPeriod(); drawGen(); drawAud(); drawObjCharts(); drawCre(); drawEfe(); drawFinds();
   if (tt) drawGoogle();
 }
 
-let metaCharts = [];
-function drawMeta() {
-  metaCharts.forEach((c) => { c.destroy(); charts = charts.filter((x) => x !== c); }); metaCharts = [];
-  const b = brand(), u = unit(), rows = filt(u, state.pl), mo = byMonth(rows), P = pal(), uo = ultraOpt(b);
-  const add = (c) => { metaCharts.push(c); return c; };
+function setPer(m) { state.per = m; $('#segPer').querySelectorAll('button').forEach((y) => y.classList.toggle('on', y.dataset.m === m)); drawPeriod(); drawDay(); }
+
+// ---------- 01 Métricas generales ----------
+function drawPeriod() {
+  const b = brand(), u = unit(), S = allS[u.nombre], tt = b.id === 'tiptop', all = state.per === 'all';
+  const T = tot(inPer(u.dia)), Y = u.yt ? gsum(inPer(u.yt.dia), YC) : null, G = u.gdn ? gsum(inPer(u.gdn.dia), GC) : null;
+  const r = all ? S.reachAvg : u.mes.reach[state.per] || 0, fr = all ? S.frAvg : (r ? T.imp / r : 0);
+  const pl = all ? 'en el año' : 'en ' + MESL[+state.per.slice(5) - 1];
+  $('#perNt').textContent = all ? 'Vista anual: el alcance es el promedio mensual de usuarios únicos y la frecuencia, el promedio de las frecuencias mensuales.' : `Vista de ${MESL[+state.per.slice(5) - 1]}: alcance y frecuencia del mes.`;
+  const alc = ['Alcance' + (all ? ' prom. mensual' : ' del mes'), r ? F.i(r) : 'Sin pauta', all ? `usuarios únicos por mes · frecuencia ${F.d1(fr)}` : `usuarios únicos · frecuencia ${F.d1(fr)}`];
+  const kp = tt
+    ? [alc, ['Impresiones', F.i(T.imp + Y.imp + G.imp), `Meta ${F.M(T.imp)} · YouTube ${F.M(Y.imp)} · Display ${F.M(G.imp)}`],
+      ['Interacciones', F.i(T.eng), `${T.imp ? F.p(T.eng / T.imp) : '0%'} de las impresiones en Meta`], ['Reproducciones de video', F.i(Y.vv), Y.imp ? `YouTube · ${F.p(Y.vv / Y.imp)} de tasa de vista` : 'YouTube inicia en junio'],
+      ['Clics en el enlace', F.i(T.clk + G.clk + Y.clk), `Meta ${F.M(T.clk)} · Display ${F.M(G.clk)} · YouTube ${F.M(Y.clk)}`], ['Inversión total', F.usd0(T.cost + Y.cost + G.cost), `Meta ${F.usd0(T.cost)} · YouTube ${F.usd0(Y.cost)} · Display ${F.usd0(G.cost)}`]]
+    : [alc, ['Impresiones', F.i(T.imp), `CPM ${T.imp ? F.usd2(T.cost / T.imp * 1000) : '—'}`], ['Interacciones', F.i(T.eng), `${T.imp ? F.p(T.eng / T.imp) : '0%'} de las impresiones`],
+      ['Reproducciones de video', F.i(T.vid), `${F.i(T.thru)} vistas completas (ThruPlay)`], [u.clics, F.i(T.clk), `CTR ${T.imp ? F.p2(T.clk / T.imp) : '—'}`], ['Inversión total', F.usd0(T.cost), all ? `${S.act.length} meses con pauta` : pl]];
+  $('#kpis').innerHTML = kp.map(([a, v, s]) => `<div class="kpi"><small>${a}</small><b class="num">${v}</b><span>${s}</span></div>`).join('');
+  // Tabla mensual
+  const mo = S.mo, ym = u.yt ? Object.fromEntries(MONTHS.map((m) => [m, gsum(u.yt.dia.filter((x) => x[0].startsWith(m)), YC)])) : null, gm = u.gdn ? Object.fromEntries(MONTHS.map((m) => [m, gsum(u.gdn.dia.filter((x) => x[0].startsWith(m)), GC)])) : null;
+  const head = `<thead><tr><th>Mes</th><th>Alcance</th><th>Frecuencia</th><th>Impresiones</th><th>Interacciones</th><th>% interacción</th><th>${u.clics}</th><th>CTR</th>${u.video ? '<th>Reproducciones</th>' : ''}<th>Inversión Meta</th><th>CPM</th>${tt ? '<th>Vistas YouTube</th><th>Clics Display</th><th>Inversión total</th>' : ''}</tr></thead>`;
+  const rows = S.act.map((m) => { const t = mo[m], rr = u.mes.reach[m]; return `<tr class="ck ${state.per === m ? 'sel' : ''}" data-m="${m}"><td><b>${MESL[+m.slice(5) - 1]}</b></td><td>${rr ? F.i(rr) : '—'}</td><td>${rr ? F.d1(t.imp / rr) : '—'}</td><td>${F.i(t.imp)}</td><td>${F.i(t.eng)}</td><td>${t.imp ? F.p(t.eng / t.imp) : '—'}</td><td>${F.i(t.clk)}</td><td>${t.imp ? F.p2(t.clk / t.imp) : '—'}</td>${u.video ? `<td>${F.i(t.vid)}</td>` : ''}<td>${F.usd0(t.cost)}</td><td>${t.imp ? F.usd2(t.cost / t.imp * 1000) : '—'}</td>${tt ? `<td>${ym[m].vv ? F.i(ym[m].vv) : '—'}</td><td>${gm[m].clk ? F.i(gm[m].clk) : '—'}</td><td>${F.usd0(t.cost + ym[m].cost + gm[m].cost)}</td>` : ''}</tr>`; }).join('');
+  const A = S.T, yA = u.yt ? gsum(u.yt.dia, YC) : null, gA = u.gdn ? gsum(u.gdn.dia, GC) : null;
+  const foot = `<tr class="tot ck ${state.per === 'all' ? 'sel' : ''}" data-m="all"><td>Año</td><td title="promedio mensual">${F.i(S.reachAvg)}*</td><td>${F.d1(S.frAvg)}*</td><td>${F.i(A.imp)}</td><td>${F.i(A.eng)}</td><td>${F.p(A.eng / A.imp)}</td><td>${F.i(A.clk)}</td><td>${F.p2(A.clk / A.imp)}</td>${u.video ? `<td>${F.i(A.vid)}</td>` : ''}<td>${F.usd0(A.cost)}</td><td>${F.usd2(A.cost / A.imp * 1000)}</td>${tt ? `<td>${F.i(yA.vv)}</td><td>${F.i(gA.clk)}</td><td>${F.usd0(A.cost + yA.cost + gA.cost)}</td>` : ''}</tr>`;
+  $('#tMes').innerHTML = head + '<tbody>' + rows + foot + '</tbody>';
+  $('#tMes').onclick = (e) => { const tr = e.target.closest('tr[data-m]'); if (tr) setPer(tr.dataset.m === state.per && tr.dataset.m !== 'all' ? 'all' : tr.dataset.m); };
+  drawObj(); drawVs();
+}
+
+// ---------- 02 Gráficos generales ----------
+let genCharts = [];
+function drawGen() {
+  genCharts.forEach((c) => { c.destroy(); charts = charts.filter((x) => x !== c); }); genCharts = [];
+  const b = brand(), u = unit(), rows = filt(u, state.pl), mo = byMonth(rows), P = pal(), uo = ultraOpt(b), S = allS[u.nombre];
+  const add = (c) => { genCharts.push(c); return c; };
   drawDay();
-  // Alcance vs impresiones
-  const rm = reachMes(u, state.pl) || {};
-  const noRP = state.pl !== 'all' && !u.mes.reach_fb;
+  const rm = reachMes(u, state.pl) || {}, noRP = state.pl !== 'all' && !u.mes.reach_fb;
   add(mk($('#cRI'), { type: 'bar', data: { labels: MES, datasets: [
-    { type: 'line', label: noRP ? 'Alcance mensual (total Meta)' : 'Alcance mensual', data: MONTHS.map((m) => (noRP ? u.mes.reach[m] : rm[m]) || null), borderColor: P[2], backgroundColor: P[2], tension: .35, pointRadius: 3, yAxisID: 'y', order: 0 },
-    { label: 'Impresiones', data: MONTHS.map((m) => mo[m].imp || null), backgroundColor: P[1], borderRadius: 6, yAxisID: 'y', order: 1 }] },
-    options: { plugins: { ultra: uo, tooltip: { callbacks: { label: (c) => ' ' + c.dataset.label + ': ' + F.i(c.raw), afterBody: (it) => { const m = MONTHS[it[0].dataIndex], r = noRP ? u.mes.reach[m] : rm[m]; return r && mo[m].imp ? 'Frecuencia: ' + F.d1(mo[m].imp / r) : ''; } } } }, scales: { x: xM, y: axisM() } } }));
-  // Impresiones vs CPM
+    { type: 'line', label: noRP ? 'Alcance mensual (total Meta)' : 'Alcance mensual', data: MONTHS.map((m) => (noRP ? u.mes.reach[m] : rm[m]) || null), borderColor: P[2], backgroundColor: P[2], tension: .35, pointRadius: 4, borderWidth: 2.5, yAxisID: 'y', order: 0 },
+    { label: 'Impresiones', data: MONTHS.map((m) => mo[m].imp || null), backgroundColor: P[1], borderRadius: 4, yAxisID: 'y', order: 1 }] },
+    options: { interaction: { mode: 'index', intersect: false }, plugins: { ultra: uo, tooltip: { callbacks: { label: (c) => ' ' + c.dataset.label + ': ' + F.i(c.raw), afterBody: (it) => { const m = MONTHS[it[0].dataIndex], r = noRP ? u.mes.reach[m] : rm[m]; return r && mo[m].imp ? 'Frecuencia: ' + F.d1(mo[m].imp / r) : ''; } } } }, scales: { x: xM, y: axisM() } } }));
   add(mk($('#cIC'), { type: 'bar', data: { labels: MES, datasets: [
     { type: 'line', label: 'CPM', data: MONTHS.map((m) => mo[m].imp ? mo[m].cost / mo[m].imp * 1000 : null), borderColor: P[0], backgroundColor: P[0], tension: .35, pointRadius: 3, yAxisID: 'y2', order: 0 },
-    { label: 'Impresiones', data: MONTHS.map((m) => mo[m].imp || null), backgroundColor: P[1], borderRadius: 6, order: 1 }] },
-    options: { plugins: { ultra: uo, tooltip: tipNum({ y: F.i, y2: F.usd2 }) }, scales: { x: xM, y: axisM(), y2: axisR('', (v) => '$' + v.toFixed(2)) } } }));
-  // Interacciones vs costo por interacción
+    { label: 'Impresiones', data: MONTHS.map((m) => mo[m].imp || null), backgroundColor: P[1], borderRadius: 4, order: 1 }] },
+    options: { interaction: { mode: 'index', intersect: false }, plugins: { ultra: uo, tooltip: tipNum({ y: F.i, y2: F.usd2 }) }, scales: { x: xM, y: axisM(), y2: axisR('', (v) => '$' + v.toFixed(2)) } } }));
   const me = byMonth(rows.filter((r) => r[2] === 'ENG'));
   add(mk($('#cEC'), { type: 'bar', data: { labels: MES, datasets: [
     { type: 'line', label: 'Costo por interacción', data: MONTHS.map((m) => me[m].eng ? me[m].cost / me[m].eng : null), borderColor: P[0], backgroundColor: P[0], tension: .35, pointRadius: 3, yAxisID: 'y2', order: 0 },
-    { label: 'Interacciones', data: MONTHS.map((m) => me[m].eng || null), backgroundColor: P[1], borderRadius: 6, order: 1 }] },
-    options: { plugins: { ultra: uo, tooltip: tipNum({ y: F.i, y2: (v) => '$' + v.toFixed(4) }) }, scales: { x: xM, y: axisM(), y2: axisR('', (v) => '$' + v.toFixed(3)) } } }));
-  // Inversión por objetivo
-  const objs = [...new Set(rows.map((r) => r[2]))], OC = { RCH: P[2], ENG: P[0], TRF: '#2F80ED', LKS: P[1], OTR: '#999' };
-  add(mk($('#cInv'), { type: 'bar', data: { labels: MES, datasets: objs.map((o) => { const g = byMonth(rows.filter((r) => r[2] === o)); return { label: OBJ[o], data: MONTHS.map((m) => g[m].cost || null), backgroundColor: OC[o], borderRadius: 4 }; }) },
-    options: { plugins: { ultra: uo, tooltip: { callbacks: { label: (c) => ' ' + c.dataset.label + ': ' + F.usd2(c.raw) } } }, scales: { x: { ...xM, stacked: true }, y: { ...axisM('', (v) => '$' + F.i(v)), stacked: true } } } }));
-  // FB vs IG
-  const S = allS[u.nombre], fb = S.P.FB, ig = S.P.IG;
-  const met = [['Impresiones', (t) => t.imp, F.M], ['Inversión', (t) => t.cost, F.usd0], ['CPM', (t) => S.cpm(t), F.usd2, true], ['% interacción', (t) => S.er(t), F.p], [u.id === 'pollo' || u.id === 'embutido' ? 'CTR (clics)' : 'CTR (enlace)', (t) => S.ctr(t), F.p2]].concat(u.video ? [['Reproducción', (t) => S.vr(t), F.p]] : [['Visitas al perfil IG', (t) => 0, F.i, false, true]]);
-  const igvTot = Object.values(u.igv || {}).reduce((a, b) => a + b, 0);
-  $('#vs').innerHTML = '<div class="hd"><span></span><span>Facebook</span><span>Instagram</span></div>' + met.map(([n, f, fmt, inv, ig_only]) => {
-    if (ig_only) return `<div class="r"><span>${n}</span><div class="b"><em style="color:var(--muted)">No aplica</em></div><div class="b w"><i style="width:100%;background:var(--ig)"></i><em>${F.i(igvTot)}</em></div></div>`;
-    const a = f(fb), c = f(ig), mx = Math.max(a, c) || 1;
-    return `<div class="r"><span>${n}${inv ? ' <small style="font-weight:600">(menor es mejor)</small>' : ''}</span><div class="b ${a / mx > .35 ? 'w' : ''}"><i style="width:${a / mx * 100}%;background:var(--fb)"></i><em>${fmt(a)}</em></div><div class="b ${c / mx > .35 ? 'w' : ''}"><i style="width:${c / mx * 100}%;background:var(--ig)"></i><em>${fmt(c)}</em></div></div>`; }).join('');
-  // Día de la semana
+    { label: 'Interacciones', data: MONTHS.map((m) => me[m].eng || null), backgroundColor: P[1], borderRadius: 4, order: 1 }] },
+    options: { interaction: { mode: 'index', intersect: false }, plugins: { ultra: uo, tooltip: tipNum({ y: F.i, y2: (v) => '$' + v.toFixed(4) }) }, scales: { x: xM, y: axisM(), y2: axisR('', (v) => '$' + v.toFixed(3)) } } }));
+  if (b.id === 'tiptop') {
+    const mon = (rs, k) => MONTHS.map((m) => rs.filter((r) => r[0].startsWith(m)).reduce((a, r) => a + r[k], 0) || null);
+    add(mk($('#cCan'), { type: 'bar', data: { labels: MES, datasets: [{ label: 'Meta', data: MONTHS.map((m) => mo[m].cost || null), backgroundColor: '#0866FF', borderRadius: 3 }, { label: 'YouTube', data: mon(u.yt.dia, 4), backgroundColor: '#E00000', borderRadius: 3 }, { label: 'Display', data: mon(u.gdn.dia, 4), backgroundColor: '#1E9E73', borderRadius: 3 }] },
+      options: { interaction: { mode: 'index', intersect: false }, plugins: { tooltip: { callbacks: { label: (c) => ' ' + c.dataset.label + ': ' + F.usd2(c.raw || 0), footer: (it) => 'Total: ' + F.usd2(it.reduce((a, x) => a + (x.raw || 0), 0)) } } }, scales: { x: { ...xM, stacked: true }, y: { ...axisM('', (v) => '$' + F.i(v)), stacked: true } } } }));
+  } else {
+    add(mk($('#cCan'), { type: 'bar', data: { labels: MES, datasets: [
+      { type: 'line', label: 'CPM', data: MONTHS.map((m) => mo[m].imp ? mo[m].cost / mo[m].imp * 1000 : null), borderColor: P[2], backgroundColor: P[2], tension: .35, pointRadius: 3, yAxisID: 'y2', order: 0 },
+      { label: 'Inversión', data: MONTHS.map((m) => mo[m].cost || null), backgroundColor: P[0], borderRadius: 4, order: 1 }] },
+      options: { interaction: { mode: 'index', intersect: false }, plugins: { ultra: uo, tooltip: tipNum({ y: F.usd2, y2: F.usd2 }) }, scales: { x: xM, y: axisM('', (v) => '$' + F.i(v)), y2: axisR('', (v) => '$' + v.toFixed(2)) } } }));
+  }
   const eR = rows.filter((r) => r[2] === 'ENG');
   add(mk($('#cDow'), { type: 'bar', data: { labels: DIAS.map((d) => d.slice(0, 3)), datasets: [
-    { label: '% interacción (campañas de interacción)', data: S.dw(eR, (t) => t.imp ? t.eng / t.imp * 100 : 0), backgroundColor: P[1], borderRadius: 6 },
-    { type: 'line', label: 'CTR total', data: S.dw(rows, (t) => t.imp ? t.clk / t.imp * 100 : 0), borderColor: P[0], backgroundColor: P[0], yAxisID: 'y2', tension: .3, pointRadius: 3 }] },
-    options: { plugins: { tooltip: { callbacks: { label: (c) => ' ' + c.dataset.label + ': ' + c.raw.toFixed(2) + '%' } } }, scales: { x: xM, y: axisM('', (v) => v.toFixed(0) + '%'), y2: axisR('', (v) => v.toFixed(2) + '%') } } }));
-  // Tabla por objetivo
-  const go = groupBy(rows, (r) => r[2]), tc = rows.reduce((a, r) => a + r[6], 0);
-  $('#tObj').innerHTML = `<thead><tr><th>Objetivo</th><th>Inversión</th><th>% inversión</th><th>Impresiones</th><th>CPM</th><th>Interacciones</th><th>% interacción</th><th>Costo por interacción</th><th>${u.clics}</th><th>CTR</th>${u.video ? '<th>Reproducciones</th>' : ''}</tr></thead><tbody>`
-    + Object.entries(go).sort((a, b) => tot(b[1]).cost - tot(a[1]).cost).map(([o, v]) => { const t = tot(v); return `<tr><td><span class="dot" style="background:${OC[o]}"></span><b>${OBJ[o]}</b></td><td>${F.usd0(t.cost)}</td><td>${F.p0(t.cost / tc)}</td><td>${F.i(t.imp)}</td><td>${F.usd2(t.cost / t.imp * 1000)}</td><td>${F.i(t.eng)}</td><td>${F.p(t.eng / t.imp)}</td><td>${t.eng ? '$' + (t.cost / t.eng).toFixed(4) : '—'}</td><td>${F.i(t.clk)}</td><td>${F.p2(t.clk / t.imp)}</td>${u.video ? `<td>${F.i(t.vid)}</td>` : ''}</tr>`; }).join('') + '</tbody>';
+    { type: 'line', label: 'CTR total', data: S.dw(rows, (t) => t.imp ? t.clk / t.imp * 100 : 0), borderColor: P[0], backgroundColor: P[0], yAxisID: 'y2', tension: .3, pointRadius: 3, order: 0 },
+    { label: '% interacción (campañas de interacción)', data: S.dw(eR, (t) => t.imp ? t.eng / t.imp * 100 : 0), backgroundColor: P[1], borderRadius: 4, order: 1 }] },
+    options: { interaction: { mode: 'index', intersect: false }, plugins: { tooltip: { callbacks: { label: (c) => ' ' + c.dataset.label + ': ' + c.raw.toFixed(2) + '%' } } }, scales: { x: xM, y: axisM('', (v) => v.toFixed(0) + '%'), y2: axisR('', (v) => v.toFixed(2) + '%') } } }));
 }
 
 let dayChart = null;
 function drawDay() {
-  if (dayChart) { dayChart.destroy(); charts = charts.filter((x) => x !== dayChart); }
+  if (dayChart) { dayChart.destroy(); charts = charts.filter((x) => x !== dayChart); dayChart = null; }
   const u = unit(), rows = filt(u, state.pl), P = pal(), m = state.dm;
-  const days = [...new Set(u.dia.map((r) => r[0]))].sort(), g = groupBy(rows, (r) => r[0]);
-  const lab = days.map((d) => +d.slice(8) + ' ' + MES[+d.slice(5, 7) - 1]);
-  const NAME = { imp: 'Impresiones', eng: 'Interacciones', clk: u.clics, vid: 'Reproducciones de video' };
+  let days = [...new Set(u.dia.map((r) => r[0]))].sort(); if (state.per !== 'all') days = days.filter((d) => d.startsWith(state.per));
+  const g = groupBy(rows, (r) => r[0]), lab = days.map((d) => +d.slice(8) + ' ' + MES[+d.slice(5, 7) - 1]);
+  const NAME = { imp: 'Impresiones', eng: 'Interacciones', clk: u.clics, vid: 'Reproducciones de video' }, pt = state.per === 'all' ? 'en el año' : 'en ' + MESL[+state.per.slice(5) - 1];
   let ds, sub;
   if (m === 'reach') {
-    const objs = [...new Set(rows.map((r) => r[2]))], OC = { RCH: P[2], ENG: P[0], TRF: '#2F80ED', LKS: P[1] };
-    ds = objs.map((o) => ({ type: 'line', label: 'Alcance · campañas de ' + OBJ[o].toLowerCase(), data: days.map((d) => { const v = (g[d] || []).filter((r) => r[2] === o); return v.length ? Math.max(...v.map((r) => r[3])) : null; }), borderColor: OC[o], backgroundColor: OC[o], pointRadius: 0, borderWidth: 1.6, tension: .25, spanGaps: false }));
+    const objs = [...new Set(rows.map((r) => r[2]))], OC = { RCH: P[2], ENG: P[0], TRF: '#2F6FD6', LKS: P[1] };
+    ds = objs.map((o) => ({ type: 'line', label: 'Alcance · campañas de ' + OBJ[o].toLowerCase(), data: days.map((d) => { const v = (g[d] || []).filter((r) => r[2] === o); return v.length ? Math.max(...v.map((r) => r[3])) : null; }), borderColor: OC[o], backgroundColor: OC[o], pointRadius: state.per === 'all' ? 0 : 2, borderWidth: 1.6, tension: .25, spanGaps: false }));
     sub = 'Alcance diario de cada tipo de campaña (la campaña con mayor alcance del día). El alcance no se suma entre campañas ni entre días.';
   } else {
-    const k = IDX[m];
-    ds = [{ type: 'bar', label: NAME[m], data: days.map((d) => (g[d] || []).reduce((a, r) => a + (r[k] || 0), 0) || null), backgroundColor: P[m === 'imp' ? 1 : 0], borderRadius: 2, barPercentage: 1, categoryPercentage: .9 }];
-    const tt = rows.reduce((a, r) => a + (r[k] || 0), 0), best = days.slice().sort((a, b) => ((g[b] || []).reduce((s, r) => s + (r[k] || 0), 0)) - ((g[a] || []).reduce((s, r) => s + (r[k] || 0), 0)))[0];
-    sub = `${NAME[m]} por día: ${F.i(tt)} en el año; el mejor día fue el ${fechaL(best)}.`;
+    const k = IDX[m], val = (d) => (g[d] || []).reduce((a, r) => a + (r[k] || 0), 0);
+    ds = [{ type: 'bar', label: NAME[m], data: days.map((d) => val(d) || null), backgroundColor: P[m === 'imp' ? 1 : 0], borderRadius: 2, barPercentage: 1, categoryPercentage: .9 }];
+    const tt = days.reduce((a, d) => a + val(d), 0), best = days.slice().sort((a, b) => val(b) - val(a))[0];
+    sub = `${NAME[m]} por día: ${F.i(tt)} ${pt}${best ? '; el mejor día fue el ' + fechaL(best) : ''}.`;
   }
   $('#dsub').textContent = sub;
   dayChart = mk($('#cDay'), { type: m === 'reach' ? 'line' : 'bar', data: { labels: lab, datasets: ds }, options: { interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: m === 'reach' }, tooltip: { callbacks: { label: (c) => ' ' + c.dataset.label + ': ' + F.i(c.raw) } } },
@@ -481,62 +582,117 @@ function drawAud() {
   const u = unit(), S = allS[u.nombre], P = pal();
   const g = [['Mujeres', S.G.female || 0, P[0]], ['Hombres', S.G.male || 0, P[2]]];
   $('#aG').innerHTML = `<div class="gbar">${g.map(([n, v, c]) => `<i style="width:${v * 100}%;background:${c}"></i>`).join('')}</div><div class="gl">${g.map(([n, v]) => `<span>${n} <b>${F.p0(v)}</b></span>`).join('')}</div>
-    <div class="mini" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px"><div><small>18 a 34 años</small><b>${F.p0((S.E['18-24'] || 0) + (S.E['25-34'] || 0))}</b></div><div><small>35 años o más</small><b>${F.p0(1 - (S.E['18-24'] || 0) - (S.E['25-34'] || 0))}</b></div></div>`;
+    <div class="mini"><div><small>18 a 34 años</small><b>${F.p0((S.E['18-24'] || 0) + (S.E['25-34'] || 0))}</b></div><div><small>35 años o más</small><b>${F.p0(1 - (S.E['18-24'] || 0) - (S.E['25-34'] || 0))}</b></div></div>`;
   const ed = u.dem.edad.filter((x) => x[0] !== 'Unknown').sort((a, b) => a[0].localeCompare(b[0])), em = Math.max(...ed.map((x) => S.E[x[0]]));
   $('#aE').innerHTML = ed.map((x) => `<div class="hb"><span>${x[0].replace('-', ' a ').replace('65+', '65 o más')}</span><div><i style="width:${S.E[x[0]] / em * 100}%"></i></div><b>${F.p0(S.E[x[0]])}</b></div>`).join('');
   const rm = S.reg[0][1];
   $('#aR').innerHTML = S.reg.map(([n, v]) => `<div class="hb"><span>${n}</span><div><i style="width:${v / rm * 100}%;background:${P[1]}"></i></div><b>${F.p0(v)}</b></div>`).join('');
 }
 
-const pretty = (s) => s.replace(/_/g, ' ').replace(/\b(PPL|BOOST|PPV|VID|REEL|CARRUSEL|FLAT|MP)\b/g, (x) => x).trim();
+// ---------- 03 Objetivos ----------
+const OCOL = () => { const P = pal(); return { RCH: P[2], ENG: P[0], TRF: '#2F6FD6', LKS: P[1], OTR: '#999' }; };
+const ROL = {
+  kimby: { RCH: 'Construir cobertura y recordación de marca con el menor costo por mil.', ENG: 'Generar conversación alrededor de recetas, ocasiones y producto.', LKS: 'Crecer la comunidad de la marca para reimpactarla con nuevos mensajes.', TRF: 'Llevar usuarios a recetas o puntos de venta.' },
+  delicia: { RCH: 'Mantener presencia y recordación con alta cobertura mensual.', ENG: 'Activar el antojo y la conversación con recetas y momentos para compartir.', LKS: 'Ampliar la comunidad de seguidores de la marca.', TRF: 'Llevar usuarios a recetas o puntos de venta.' },
+  tiptop: { RCH: 'Cobertura masiva para los grandes momentos de la marca.', ENG: 'Conversación con recetas, preparaciones y lanzamientos.', TRF: 'Llevar usuarios al destino (recetas, perfil o tienda) y medir intención.', LKS: 'Ampliar la comunidad de seguidores de la marca.' } };
+function drawObj() {
+  const b = brand(), u = unit(), rows = inPer(u.dia), OC = OCOL(), tc = rows.reduce((a, r) => a + r[6], 0);
+  const go = Object.entries(groupBy(rows, (r) => r[2])).map(([o, v]) => [o, tot(v)]).sort((a, c) => c[1].cost - a[1].cost);
+  const pt = state.per === 'all' ? 'del año' : 'de ' + MESL[+state.per.slice(5) - 1];
+  $('#objNt').textContent = `${b.nombre} trabajó ${go.length} objetivo${go.length > 1 ? 's' : ''} ${state.per === 'all' ? 'en el año' : 'en ' + MESL[+state.per.slice(5) - 1]}: ${lista(go.map(([o]) => OBJ[o].toLowerCase()))}. Cada tarjeta muestra el indicador que corresponde al rol de la campaña; el periodo se elige en Métricas generales.`;
+  const mm = (o, t) => o === 'RCH' ? [['Impresiones', F.M(t.imp)], ['CPM', F.usd2(t.cost / t.imp * 1000)], u.video ? ['Reproducciones', F.M(t.vid)] : [u.clics, F.i(t.clk)], ['Inversión', F.usd0(t.cost)]]
+    : o === 'ENG' ? [['Interacciones', F.M(t.eng)], ['% interacción', F.p(t.eng / t.imp)], ['Costo por interacción', t.eng ? '$' + (t.cost / t.eng).toFixed(4) : '—'], ['Inversión', F.usd0(t.cost)]]
+      : o === 'TRF' ? [[u.clics, F.i(t.clk)], ['CTR', F.p2(t.clk / t.imp)], ['Costo por clic', t.clk ? F.usd(t.cost / t.clk) : '—'], ['Inversión', F.usd0(t.cost)]]
+        : [['Impresiones', F.M(t.imp)], [u.clics, F.i(t.clk)], ['CTR', F.p2(t.clk / t.imp)], ['Inversión', F.usd0(t.cost)]];
+  $('#objs').innerHTML = go.length ? go.map(([o, t]) => `<div class="ob" style="--oc:${OC[o]}"><div class="hd"><b>${OBJ[o]}</b><span>${F.p0(t.cost / tc)} de la inversión</span></div><div class="sh"><i style="width:${t.cost / tc * 100}%"></i></div><p class="rol">${(ROL[b.id] || {})[o] || ''}</p><div class="mm">${mm(o, t).map(([a, v]) => `<div><small>${a}</small><b>${v}</b></div>`).join('')}</div></div>`).join('') : '<div class="ob"><p class="rol">Sin pauta en este periodo.</p></div>';
+  $('#tObjSub').textContent = `Qué aportó cada tipo de campaña ${pt}.`;
+  $('#tObj').innerHTML = `<thead><tr><th>Objetivo</th><th>Inversión</th><th>% inversión</th><th>Impresiones</th><th>CPM</th><th>Interacciones</th><th>% interacción</th><th>Costo por interacción</th><th>${u.clics}</th><th>CTR</th>${u.video ? '<th>Reproducciones</th>' : ''}</tr></thead><tbody>`
+    + go.map(([o, t]) => `<tr><td><span class="dot" style="background:${OC[o]}"></span><b>${OBJ[o]}</b></td><td>${F.usd0(t.cost)}</td><td>${F.p0(t.cost / tc)}</td><td>${F.i(t.imp)}</td><td>${F.usd2(t.cost / t.imp * 1000)}</td><td>${F.i(t.eng)}</td><td>${F.p(t.eng / t.imp)}</td><td>${t.eng ? '$' + (t.cost / t.eng).toFixed(4) : '—'}</td><td>${F.i(t.clk)}</td><td>${F.p2(t.clk / t.imp)}</td>${u.video ? `<td>${F.i(t.vid)}</td>` : ''}</tr>`).join('') + '</tbody>';
+}
+function drawObjCharts() {
+  const b = brand(), u = unit(), rows = u.dia, OC = OCOL(), uo = ultraOpt(b), P = pal();
+  const objs = [...new Set(rows.map((r) => r[2]))];
+  mk($('#cInv'), { type: 'bar', data: { labels: MES, datasets: objs.map((o) => { const g = byMonth(rows.filter((r) => r[2] === o)); return { label: OBJ[o], data: MONTHS.map((m) => g[m].cost || null), backgroundColor: OC[o], borderRadius: 3 }; }) },
+    options: { interaction: { mode: 'index', intersect: false }, plugins: { ultra: uo, tooltip: { callbacks: { label: (c) => ' ' + c.dataset.label + ': ' + F.usd2(c.raw || 0) } } }, scales: { x: { ...xM, stacked: true }, y: { ...axisM('', (v) => '$' + F.i(v)), stacked: true } } } });
+  const g = (o) => byMonth(rows.filter((r) => r[2] === o)), ds = [];
+  if (objs.includes('RCH')) { const x = g('RCH'); ds.push({ label: 'Impresiones (alcance)', data: MONTHS.map((m) => x[m].imp || null), backgroundColor: OC.RCH, borderRadius: 3, yAxisID: 'y', order: 2 }); }
+  if (objs.includes('ENG')) { const x = g('ENG'); ds.push({ label: 'Interacciones (interacción)', data: MONTHS.map((m) => x[m].eng || null), backgroundColor: OC.ENG, borderRadius: 3, yAxisID: 'y', order: 2 }); }
+  const ck = objs.includes('TRF') ? 'TRF' : objs.includes('LKS') ? 'LKS' : null;
+  if (ck) { const x = g(ck); ds.push({ type: 'line', label: `${u.clics} (${OBJ[ck].toLowerCase()})`, data: MONTHS.map((m) => x[m].clk || null), borderColor: OC[ck], backgroundColor: OC[ck], tension: .3, pointRadius: 3, yAxisID: 'y2', order: 0 }); }
+  mk($('#cObR'), { type: 'bar', data: { labels: MES, datasets: ds }, options: { interaction: { mode: 'index', intersect: false }, plugins: { ultra: uo, tooltip: { callbacks: { label: (c) => ' ' + c.dataset.label + ': ' + F.i(c.raw || 0) } } }, scales: { x: xM, y: axisM(), ...(ck ? { y2: axisR('', (v) => F.M(v)) } : {}) } } });
+}
+
+// ---------- 04 Plataformas ----------
+function drawVs() {
+  const u = unit(), S = allS[u.nombre], rows = inPer(u.dia), fb = tot(rows.filter((r) => r[1] === 'FB')), ig = tot(rows.filter((r) => r[1] === 'IG')), both = tot(rows.filter((r) => r[1] === 'FBIG'));
+  $('#vsSub').textContent = `Indicadores ${state.per === 'all' ? 'del año' : 'de ' + MESL[+state.per.slice(5) - 1]} de las campañas de cada red${both.imp ? `; las campañas en ambas redes (${F.M(both.imp)} impresiones) se muestran aparte en el gráfico` : ''}.`;
+  const met = [['Impresiones', (t) => t.imp, F.M], ['Inversión', (t) => t.cost, F.usd0], ['CPM', (t) => S.cpm(t), F.usd2, true], ['% interacción', (t) => S.er(t), F.p], [u.clics === 'Clics' ? 'CTR (clics)' : 'CTR (enlace)', (t) => S.ctr(t), F.p2]].concat(u.video ? [['Reproducción', (t) => S.vr(t), F.p]] : [['Visitas al perfil IG', () => 0, F.i, false, true]]);
+  const igv = state.per === 'all' ? Object.values(u.igv || {}).reduce((a, b) => a + b, 0) : (u.igv || {})[state.per] || 0;
+  $('#vs').innerHTML = '<div class="hd"><span></span><span>Facebook</span><span>Instagram</span></div>' + met.map(([n, f, fmt, inv, igo]) => {
+    if (igo) return `<div class="r"><span>${n}</span><div class="b"><em style="color:var(--muted)">No aplica</em></div><div class="b w"><i style="width:100%;background:var(--ig)"></i><em>${F.i(igv)}</em></div></div>`;
+    const a = f(fb), c = f(ig), mx = Math.max(a, c) || 1;
+    return `<div class="r"><span>${n}${inv ? ' <small style="font-weight:600">(menor es mejor)</small>' : ''}</span><div class="b ${a / mx > .35 ? 'w' : ''}"><i style="width:${a / mx * 100}%;background:var(--fb)"></i><em>${fmt(a)}</em></div><div class="b ${c / mx > .35 ? 'w' : ''}"><i style="width:${c / mx * 100}%;background:var(--ig)"></i><em>${fmt(c)}</em></div></div>`; }).join('');
+  if (!vsChart) { const mo = (p) => byMonth(u.dia.filter((r) => r[1] === p));
+    const a = mo('FB'), c = mo('IG'), d = mo('FBIG');
+    vsChart = mk($('#cNet'), { type: 'bar', data: { labels: MES, datasets: [{ label: 'Facebook', data: MONTHS.map((m) => a[m].imp || null), backgroundColor: '#1877F2', borderRadius: 3 }, { label: 'Instagram', data: MONTHS.map((m) => c[m].imp || null), backgroundColor: '#D62976', borderRadius: 3 }].concat(Object.values(d).some((x) => x.imp) ? [{ label: 'Ambas redes', data: MONTHS.map((m) => d[m].imp || null), backgroundColor: '#9AA3AF', borderRadius: 3 }] : []) },
+      options: { interaction: { mode: 'index', intersect: false }, plugins: { ultra: ultraOpt(brand()), tooltip: { callbacks: { label: (c) => ' ' + c.dataset.label + ': ' + F.i(c.raw || 0) } } }, scales: { x: { ...xM, stacked: true }, y: { ...axisM(), stacked: true } } } }); }
+}
+let vsChart = null;
+
+const pretty = (s) => s.replace(/_/g, ' ').trim();
 const NB = { cre: 8, yt: 4, gb: 8 }, NB0 = { cre: 8, yt: 4, gb: 8 };
 function moreBtn(id, key, tot, word, fn) { const b = $('#' + id); b.hidden = tot <= NB0[key]; b.textContent = NB[key] < tot ? `Ver más (${tot - NB[key]} ${word} más)` : 'Ver menos';
   b.onclick = () => { const up = NB[key] < tot; NB[key] = up ? tot : NB0[key]; fn(); if (!up) b.closest('section').scrollIntoView({ block: 'start' }); }; }
+const perTxt = (c) => MES[+c.desde.slice(5, 7) - 1] + (c.desde.slice(5, 7) !== c.hasta.slice(5, 7) ? ' a ' + MES[+c.hasta.slice(5, 7) - 1] : '');
 function drawCre() {
   const u = unit(), list = u.cre.slice(0, NB.cre);
-  $('#cresSub').textContent = `Los ${u.cre.length} creativos del año ordenados por impresiones; la barra muestra el reparto entre Facebook (azul) e Instagram (rosado).`;
+  $('#cresSub').textContent = `Los ${u.cre.length} creativos del año ordenados por impresiones. El símbolo de reproducción identifica los videos; la barra muestra el reparto entre Facebook (azul) e Instagram (rosado).`;
   moreBtn('mCre', 'cre', u.cre.length, 'creativos', drawCre);
-  $('#cres').innerHTML = list.map((c, i) => `<article class="cre"><div class="th"><span class="rk">#${i + 1}</span><div class="ph">${pretty(c.nombre)}</div>${c.url ? `<img src="${c.url}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>
-    <div class="bd"><span class="nm">${pretty(c.nombre)}</span><div class="rw"><span>Impresiones</span><b>${F.M(c.imp)}</b></div>${u.ext ? `<div class="rw"><span>${u.ext}</span><b>${F.i(c.ext)}</b></div>` : `<div class="rw"><span>Días al aire</span><b>${c.dias}</b></div>`}<div class="rw"><span>Periodo</span><b>${MES[+c.desde.slice(5, 7) - 1]}${c.desde.slice(5, 7) !== c.hasta.slice(5, 7) ? ' a ' + MES[+c.hasta.slice(5, 7) - 1] : ''}</b></div><div class="pl" title="Facebook ${F.p0(c.fb / (c.fb + c.ig || 1))}"><i style="width:${c.fb / (c.fb + c.ig || 1) * 100}%"></i></div></div></article>`).join('');
+  $('#cres').innerHTML = list.map((c, i) => `<article class="cre"><div class="th"><span class="rk">#${i + 1}</span>${isVid(c.nombre) ? `<span class="play">${PLAY}</span><span class="tag">Video</span>` : ''}<div class="ph">${pretty(c.nombre)}</div>${c.url ? `<img src="${c.url}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>
+    <div class="bd"><span class="nm">${pretty(c.nombre)}</span><div class="rw"><span>Impresiones</span><b>${F.M(c.imp)}</b></div>${u.ext ? `<div class="rw"><span>${u.ext}</span><b>${F.i(c.ext)}</b></div>` : `<div class="rw"><span>Días al aire</span><b>${c.dias}</b></div>`}<div class="rw"><span>Periodo</span><b>${perTxt(c)}</b></div><div class="pl" title="Facebook ${F.p0(c.fb / (c.fb + c.ig || 1))}"><i style="width:${c.fb / (c.fb + c.ig || 1) * 100}%"></i></div></div></article>`).join('');
 }
 
 function drawGoogle() {
-  const u = unit(), P = pal(), yt = u.yt, gd = u.gdn;
+  const u = unit(), P = pal(), yt = u.yt, gd = u.gdn, Y = gsum(yt.dia, YC), G = gsum(gd.dia, GC);
+  const kp = (el, a) => { $(el).innerHTML = a.map(([x, v, s]) => `<div class="kpi"><small>${x}</small><b class="num">${v}</b><span>${s}</span></div>`).join(''); };
+  kp('#kYt', [['Impresiones', F.i(Y.imp), `CPM ${F.usd2(Y.cost / Y.imp * 1000)}`], ['Reproducciones', F.i(Y.vv), `${F.p(Y.vv / Y.imp)} de tasa de vista`], ['Costo por vista', F.usd(Y.cost / Y.vv), 'promedio del periodo'], ['Clics', F.i(Y.clk), `CTR ${F.p2(Y.clk / Y.imp)}`], ['Usuarios únicos', F.M(Object.values(yt.mes.usuarios).reduce((a, b, _, A) => a + b / A.length, 0)), 'promedio mensual'], ['Inversión', F.usd0(Y.cost), `desde ${fechaL(yt.dia[0][0])}`]]);
+  const gf = Object.values(gd.mes.frec).filter(Boolean);
+  kp('#kGd', [['Impresiones', F.i(G.imp), `CPM ${F.usd2(G.cost / G.imp * 1000)}`], ['Clics', F.i(G.clk), `CTR ${F.p2(G.clk / G.imp)}`], ['Costo por clic', F.usd(G.cost / G.clk), 'promedio del periodo'], ['Usuarios únicos', F.M(Object.values(gd.mes.usuarios).reduce((a, b, _, A) => a + b / A.length, 0)), 'promedio mensual'], ['Frecuencia', F.d1(gf.reduce((a, b) => a + b, 0) / gf.length), 'promedio mensual'], ['Inversión', F.usd0(G.cost), `desde ${fechaL(gd.dia[0][0])}`]]);
   const mon = (rows, k) => MONTHS.map((m) => rows.filter((r) => r[0].startsWith(m)).reduce((a, r) => a + r[k], 0) || null);
   const ym = { imp: mon(yt.dia, 3), cost: mon(yt.dia, 4), vv: mon(yt.dia, 6) };
+  const io = { interaction: { mode: 'index', intersect: false } };
   mk($('#cYV'), { type: 'bar', data: { labels: MES, datasets: [
-    { type: 'line', label: 'Costo por vista', data: MONTHS.map((m, i) => ym.vv[i] ? ym.cost[i] / ym.vv[i] : null), borderColor: P[0], backgroundColor: P[0], yAxisID: 'y2', tension: .35, pointRadius: 3 },
-    { label: 'Reproducciones', data: ym.vv, backgroundColor: '#FF4D4D', borderRadius: 6 }] }, options: { plugins: { tooltip: tipNum({ y: F.i, y2: (v) => '$' + v.toFixed(4) }) }, scales: { x: xM, y: axisM(), y2: axisR('', (v) => '$' + v.toFixed(4)) } } });
+    { type: 'line', label: 'Costo por vista', data: MONTHS.map((m, i) => ym.vv[i] ? ym.cost[i] / ym.vv[i] : null), borderColor: '#141A24', backgroundColor: '#141A24', yAxisID: 'y2', tension: .35, pointRadius: 3, order: 0 },
+    { label: 'Reproducciones', data: ym.vv, backgroundColor: '#E00000', borderRadius: 4, order: 1 }] }, options: { ...io, plugins: { tooltip: tipNum({ y: F.i, y2: (v) => '$' + v.toFixed(4) }) }, scales: { x: xM, y: axisM(), y2: axisR('', (v) => '$' + v.toFixed(4)) } } });
   mk($('#cYI'), { type: 'bar', data: { labels: MES, datasets: [
-    { type: 'line', label: 'CPM', data: MONTHS.map((m, i) => ym.imp[i] ? ym.cost[i] / ym.imp[i] * 1000 : null), borderColor: P[2], backgroundColor: P[2], yAxisID: 'y2', tension: .35, pointRadius: 3 },
-    { label: 'Impresiones', data: ym.imp, backgroundColor: P[1], borderRadius: 6 }] }, options: { plugins: { tooltip: tipNum({ y: F.i, y2: F.usd2 }) }, scales: { x: xM, y: axisM(), y2: axisR('', (v) => '$' + v.toFixed(2)) } } });
+    { type: 'line', label: 'CPM', data: MONTHS.map((m, i) => ym.imp[i] ? ym.cost[i] / ym.imp[i] * 1000 : null), borderColor: '#141A24', backgroundColor: '#141A24', yAxisID: 'y2', tension: .35, pointRadius: 3, order: 0 },
+    { label: 'Impresiones', data: ym.imp, backgroundColor: '#F28B82', borderRadius: 4, order: 1 }] }, options: { ...io, plugins: { tooltip: tipNum({ y: F.i, y2: F.usd2 }) }, scales: { x: xM, y: axisM(), y2: axisR('', (v) => '$' + v.toFixed(2)) } } });
   const daily = (rows, el, col) => { const g = groupBy(rows, (r) => r[0]), ds = Object.keys(g).sort();
     mk(el, { type: 'bar', data: { labels: ds.map((d) => +d.slice(8) + ' ' + MES[+d.slice(5, 7) - 1]), datasets: [{ label: 'Usuarios únicos', data: ds.map((d) => g[d].reduce((a, r) => a + r[2], 0)), backgroundColor: col, borderRadius: 2, barPercentage: 1, categoryPercentage: .9 }] },
       options: { plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ' Usuarios únicos: ' + F.i(c.raw) } } }, scales: { x: { ...xM, ticks: { autoSkip: true, maxTicksLimit: 10, maxRotation: 0 } }, y: axisM() } } }); };
-  daily(yt.dia, $('#cYU'), '#FF4D4D');
+  daily(yt.dia, $('#cYU'), '#E00000');
   const gm = { imp: mon(gd.dia, 3), cost: mon(gd.dia, 4), clk: mon(gd.dia, 5) };
   mk($('#cGI'), { type: 'bar', data: { labels: MES, datasets: [
-    { type: 'line', label: 'Clics', data: gm.clk, borderColor: P[0], backgroundColor: P[0], yAxisID: 'y2', tension: .35, pointRadius: 3 },
-    { label: 'Impresiones', data: gm.imp, backgroundColor: '#7BC08A', borderRadius: 6 }] }, options: { plugins: { tooltip: { callbacks: { label: (c) => ' ' + c.dataset.label + ': ' + F.i(c.raw), afterBody: (it) => { const i = it[0].dataIndex; return gm.imp[i] ? 'CTR: ' + F.p2(gm.clk[i] / gm.imp[i]) : ''; } } } }, scales: { x: xM, y: axisM(), y2: axisR('', (v) => F.M(v)) } } });
+    { type: 'line', label: 'Clics', data: gm.clk, borderColor: '#141A24', backgroundColor: '#141A24', yAxisID: 'y2', tension: .35, pointRadius: 3, order: 0 },
+    { label: 'Impresiones', data: gm.imp, backgroundColor: '#7CC7A8', borderRadius: 4, order: 1 }] }, options: { ...io, plugins: { tooltip: { callbacks: { label: (c) => ' ' + c.dataset.label + ': ' + F.i(c.raw), afterBody: (it) => { const i = it[0].dataIndex; return gm.imp[i] ? 'CTR: ' + F.p2(gm.clk[i] / gm.imp[i]) : ''; } } } }, scales: { x: xM, y: axisM(), y2: axisR('', (v) => F.M(v)) } } });
   mk($('#cGC'), { type: 'bar', data: { labels: MES, datasets: [
-    { type: 'line', label: 'Inversión', data: gm.cost, borderColor: P[2], backgroundColor: P[2], yAxisID: 'y2', tension: .35, pointRadius: 3 },
-    { label: 'Clics', data: gm.clk, backgroundColor: '#34A853', borderRadius: 6 }] }, options: { plugins: { tooltip: { callbacks: { label: (c) => ' ' + c.dataset.label + ': ' + (c.dataset.yAxisID === 'y2' ? F.usd2(c.raw) : F.i(c.raw)), afterBody: (it) => { const i = it[0].dataIndex; return gm.clk[i] ? 'Costo por clic: $' + (gm.cost[i] / gm.clk[i]).toFixed(3) : ''; } } } }, scales: { x: xM, y: axisM(), y2: axisR('', (v) => '$' + F.i(v)) } } });
-  daily(gd.dia, $('#cGU'), '#34A853');
-  drawYT(yt);
-  drawGB(gd);
+    { type: 'line', label: 'Inversión', data: gm.cost, borderColor: '#141A24', backgroundColor: '#141A24', yAxisID: 'y2', tension: .35, pointRadius: 3, order: 0 },
+    { label: 'Clics', data: gm.clk, backgroundColor: '#1E9E73', borderRadius: 4, order: 1 }] }, options: { ...io, plugins: { tooltip: { callbacks: { label: (c) => ' ' + c.dataset.label + ': ' + (c.dataset.yAxisID === 'y2' ? F.usd2(c.raw) : F.i(c.raw)), afterBody: (it) => { const i = it[0].dataIndex; return gm.clk[i] ? 'Costo por clic: $' + (gm.cost[i] / gm.clk[i]).toFixed(3) : ''; } } } }, scales: { x: xM, y: axisM(), y2: axisR('', (v) => '$' + F.i(v)) } } });
+  daily(gd.dia, $('#cGU'), '#1E9E73');
+  drawYT(yt); drawGB(gd);
 }
 function drawYT(yt) {
   moreBtn('mYt', 'yt', yt.cre.length, 'videos', () => drawYT(yt));
-  $('#ytv').innerHTML = yt.cre.slice(0, NB.yt).map((v, i) => `<article class="cre"><div class="th" style="aspect-ratio:16/9"><span class="rk">#${i + 1}</span><div class="ph">${v.tit || 'Video ' + v.id}</div><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
-    <div class="bd"><a class="nm" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${v.tit || v.id}</a><div class="rw"><span>Reproducciones</span><b>${F.i(v.vv)}</b></div><div class="rw"><span>Tasa de vista</span><b>${F.p(v.vv / v.imp)}</b></div><div class="rw"><span>Periodo</span><b>${MES[+v.desde.slice(5, 7) - 1]}${v.desde.slice(5, 7) !== v.hasta.slice(5, 7) ? ' a ' + MES[+v.hasta.slice(5, 7) - 1] : ''}</b></div></div></article>`).join('');
+  $('#ytv').innerHTML = yt.cre.slice(0, NB.yt).map((v, i) => `<article class="cre"><a class="th" style="aspect-ratio:16/9" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" aria-label="Ver ${v.tit || 'video'} en YouTube"><span class="rk">#${i + 1}</span><span class="play yt">${PLAY}</span><div class="ph">${v.tit || 'Video ' + v.id}</div><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" style="object-fit:cover" onerror="this.remove()"></a>
+    <div class="bd"><a class="nm" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${v.tit || v.id}</a><div class="rw"><span>Reproducciones</span><b>${F.i(v.vv)}</b></div><div class="rw"><span>Tasa de vista</span><b>${F.p(v.vv / v.imp)}</b></div><div class="rw"><span>Periodo</span><b>${perTxt(v)}</b></div></div></article>`).join('');
 }
 function drawGB(gd) {
   moreBtn('mGb', 'gb', gd.cre.length, 'banners', () => drawGB(gd));
-  $('#gban').innerHTML = gd.cre.slice(0, NB.gb).map((c, i) => `<article class="cre"><div class="th" style="aspect-ratio:4/3;background:radial-gradient(circle at 1px 1px,#E7E2DC 1px,transparent 0) 0 0/14px 14px,linear-gradient(160deg,#fff,#F4F1EC)"><span class="rk">#${i + 1}</span><div class="ph">Banner ${i + 1}</div><img src="${c.url}" alt="" loading="lazy" style="object-fit:contain;padding:10px" onerror="this.remove()"></div>
-    <div class="bd"><div class="rw"><span>Impresiones</span><b>${F.M(c.imp)}</b></div><div class="rw"><span>Clics</span><b>${F.i(c.clk)}</b></div><div class="rw"><span>CTR</span><b>${F.p2(c.clk / c.imp)}</b></div><div class="rw"><span>Periodo</span><b>${MES[+c.desde.slice(5, 7) - 1]}${c.desde.slice(5, 7) !== c.hasta.slice(5, 7) ? ' a ' + MES[+c.hasta.slice(5, 7) - 1] : ''}</b></div></div></article>`).join('');
+  $('#gban').innerHTML = gd.cre.slice(0, NB.gb).map((c, i) => `<article class="cre"><div class="th" style="aspect-ratio:4/3;background:radial-gradient(circle at 1px 1px,rgba(20,26,36,.12) 1px,transparent 0) 0 0/14px 14px,linear-gradient(160deg,#fff,#F3F4F6)"><span class="rk">#${i + 1}</span><div class="ph">Banner ${i + 1}</div><img src="${c.url}" alt="" loading="lazy" style="padding:10px;background:transparent" onerror="this.remove()"></div>
+    <div class="bd"><div class="rw"><span>Impresiones</span><b>${F.M(c.imp)}</b></div><div class="rw"><span>Clics</span><b>${F.i(c.clk)}</b></div><div class="rw"><span>CTR</span><b>${F.p2(c.clk / c.imp)}</b></div><div class="rw"><span>Periodo</span><b>${perTxt(c)}</b></div></div></article>`).join('');
 }
 
-// ---------- Efectividad ----------
+// ---------- 05 Efectividad ----------
 function iec(u) {
   const mo = byMonth(u.dia), act = activos(mo), R = u.mes.reach;
   const ms = act.filter((m) => R[m]);
@@ -544,25 +700,58 @@ function iec(u) {
   const TI = sum('clk') / sr, TC = sum('eng') / sr, CPM = sum('cost') / sum('imp') * 1000;
   const cap = (x) => Math.min(2, x);
   const rows = MONTHS.map((m) => { if (!ms.includes(m)) return null; const t = mo[m], ti = t.clk / R[m], tc = t.eng / R[m], cpm = t.cost / t.imp * 1000;
-    return { m, ti, tc, cpm, v: 100 * (0.5 * cap(ti / TI) + 0.3 * cap(tc / TC) + 0.2 * cap(CPM / cpm)) }; });
-  return { rows, TI, TC, CPM };
+    const a = cap(ti / TI), c = cap(tc / TC), e = cap(CPM / cpm);
+    return { m, ti, tc, cpm, a, c, e, v: 100 * (0.5 * a + 0.3 * c + 0.2 * e) }; });
+  return { rows, TI, TC, CPM, ms };
 }
+const lect = (v) => v >= 105 ? ['Arriba de la base', 'var(--c1)', '#fff'] : v >= 95 ? ['En la base', 'var(--c2)', '#141A24'] : ['Debajo de la base', '#C9CED6', '#141A24'];
 function drawEfe() {
-  const u = unit(), S = allS[u.nombre], T = S.T, P = pal(), b = brand(), E = iec(u);
-  const st = [['Usuarios alcanzados', F.i(u.alcance_anual), 'alcance único del año', 100], ['Impresiones', F.M(T.imp), `frecuencia ${F.d1(T.imp / u.alcance_anual)} por usuario`, 92], ['Interacciones', F.M(T.eng), `${F.d2(T.eng / u.alcance_anual)} por usuario alcanzado`, 80], [u.clics, F.i(T.clk), `${F.p(T.clk / u.alcance_anual)} de los usuarios alcanzados`, 66]];
-  const cols = [P[2], P[0], P[1], '#1B1714'];
-  $('#fun').innerHTML = st.map(([a, v, s, w], i) => `<div class="fs" style="width:${w}%;background:${cols[i]};${i === 2 && b.id !== 'delicia' ? 'color:#1B1714' : ''}"><small>${a}</small><b class="num">${v}</b><span>${s}</span></div>`).join('');
-  const valid = E.rows.filter(Boolean), bestM = valid.slice().sort((a, c) => c.v - a.v)[0];
-  $('#fbig').innerHTML = `<div><small>Tasa de intención anual</small><b>${F.p(T.clk / u.alcance_anual)}</b></div><div><small>Costo por intención</small><b>${F.usd(T.cost / T.clk)}</b></div><div><small>Mejor mes (IEC)</small><b>${MESL[+bestM.m.slice(5) - 1]} · ${F.i(bestM.v)}</b></div>`;
-  mk($('#cIEC'), { type: 'bar', data: { labels: MES, datasets: [
-    { type: 'line', label: 'IEC', data: E.rows.map((r) => r ? r.v : null), borderColor: P[0], backgroundColor: P[0], yAxisID: 'y', tension: .3, pointRadius: 4, borderWidth: 2.5 },
-    { type: 'line', label: 'Base 100', data: MONTHS.map(() => 100), borderColor: '#B9B1A8', borderDash: [5, 5], pointRadius: 0, borderWidth: 1.2, yAxisID: 'y' },
-    { label: 'Tasa de intención (%)', data: E.rows.map((r) => r ? r.ti * 100 : null), backgroundColor: P[3], borderRadius: 6, yAxisID: 'y2' }] },
-    options: { plugins: { ultra: ultraOpt(b), tooltip: { callbacks: { label: (c) => c.dataset.label === 'Base 100' ? null : ' ' + c.dataset.label + ': ' + (c.dataset.yAxisID === 'y2' ? c.raw.toFixed(2) + '%' : F.i(c.raw)), afterBody: (it) => { const r = E.rows[it[0].dataIndex]; return r ? [`Consideración: ${r.tc.toFixed(2)} interacciones por usuario`, `CPM: $${r.cpm.toFixed(2)}`] : ''; } } } },
-      scales: { x: xM, y: { ...axisM('IEC'), suggestedMin: 0, ticks: { callback: (v) => v } }, y2: axisR('Tasa de intención', (v) => v.toFixed(1) + '%') } } });
+  const u = unit(), S = allS[u.nombre], T = S.T, P = pal(), b = brand(), E = iec(u), cl = u.clics.toLowerCase();
+  const valid = E.rows.filter(Boolean), bestM = valid.slice().sort((a, c) => c.v - a.v)[0], up = valid.filter((r) => r.v >= 105).length;
+  const top3 = valid.slice().sort((a, c) => c.v - a.v).slice(0, 3).map((r) => MESL[+r.m.slice(5) - 1]);
+  const AR = u.alcance_anual;
+  $('#efe').innerHTML = `
+  <div class="what">
+    <section class="card"><h4>Qué mide y cómo se lee</h4><p class="sub">Índice de Efectividad hacia la Compra (IEC)</p>
+      <p>El IEC responde una pregunta concreta: <b>en qué meses la pauta acercó más usuarios a la decisión de compra por cada dólar invertido</b>. No mide ventas; mide las señales digitales que anteceden a la compra: el clic hacia la receta, el perfil o el punto de venta (intención), la interacción con el contenido (consideración) y el costo de llegar a cada usuario (eficiencia).</p>
+      <p>Cada mes se compara contra el promedio del propio año de ${b.id === 'kimby' ? u.nombre : b.nombre}, que vale <b>100</b>. Un mes con IEC de 120 fue 20% más efectivo que el promedio; uno de 85, 15% menos. Así el índice no depende del tamaño de la inversión ni se compara con otras marcas.</p></section>
+    <div class="eq"><small>Fórmula</small><code>IEC mes = 100 × [ <i>0.5</i> × Intención + <i>0.3</i> × Consideración + <i>0.2</i> × Eficiencia ]</code>
+      <p>Cada componente es la relación entre el valor del mes y el del año (1.0 = igual al promedio). La intención pesa más porque es la señal más cercana a la compra. Cada relación se limita a 2.0 para que un mes atípico no distorsione el resultado.</p></div>
+  </div>
+  <div class="steps">
+    <div class="st"><small>1 · Usuarios alcanzados</small><b>${F.M(AR)}</b><span>usuarios distintos en el año, sin duplicar entre meses</span><em>base del embudo</em></div>
+    <div class="st"><small>2 · Exposición</small><b>${F.M(T.imp)}</b><span>impresiones entregadas</span><em>${F.d1(T.imp / AR)} impactos por usuario</em></div>
+    <div class="st"><small>3 · Consideración</small><b>${F.M(T.eng)}</b><span>interacciones con el contenido</span><em>${F.d2(T.eng / AR)} por usuario alcanzado</em></div>
+    <div class="st"><small>4 · Intención</small><b>${F.i(T.clk)}</b><span>${cl} hacia el destino</span><em>${F.p(T.clk / AR)} de los usuarios · ${F.usd(T.cost / T.clk)} c/u</em></div>
+  </div>
+  <div class="comps">
+    <div class="cp"><div class="w"><b>Intención</b><span>50%</span></div><code>${cl} ÷ alcance del mes</code><div class="v">${F.p2(E.TI)}</div><p>Tasa de intención promedio del año: de cada 100 usuarios alcanzados en un mes, ${F.d1(E.TI * 100)} hicieron clic.</p></div>
+    <div class="cp"><div class="w"><b>Consideración</b><span>30%</span></div><code>interacciones ÷ alcance del mes</code><div class="v">${F.d2(E.TC)}</div><p>Interacciones por usuario alcanzado en el mes promedio: mide cuánto involucra el contenido.</p></div>
+    <div class="cp"><div class="w"><b>Eficiencia</b><span>20%</span></div><code>CPM del año ÷ CPM del mes</code><div class="v">${F.usd2(E.CPM)}</div><p>CPM promedio del año. Un mes con CPM menor al promedio suma eficiencia; uno más caro la resta.</p></div>
+  </div>
+  <section class="card mt"><h4>IEC por mes</h4><p class="sub">Cada barra parte de la base 100: hacia arriba, el mes superó el promedio del año; hacia abajo, quedó por debajo. El valor del índice aparece en cada barra.</p>
+    <div class="lg"><span><i style="background:${P[0]}"></i>Arriba de la base (105 o más)</span><span><i style="background:${P[1]}"></i>En la base (95 a 104)</span><span><i style="background:#C9CED6"></i>Debajo de la base (menos de 95)</span></div>
+    <div class="ch tall"><canvas id="cIEC"></canvas></div></section>
+  <div class="res">
+    <div class="kpi"><small>Mejor mes</small><b>${MESL[+bestM.m.slice(5) - 1]}</b><span>IEC ${F.i(bestM.v)}</span></div>
+    <div class="kpi"><small>Meses arriba de la base</small><b>${up} de ${valid.length}</b><span>${lista(top3)} lideran el año</span></div>
+    <div class="kpi"><small>Tasa de intención anual</small><b>${F.p(T.clk / AR)}</b><span>${cl} ÷ usuarios alcanzados en el año</span></div>
+    <div class="kpi"><small>Costo por intención</small><b>${F.usd(T.cost / T.clk)}</b><span>inversión ÷ ${cl}</span></div>
+  </div>
+  <section class="card mt"><h4>Detalle del cálculo por mes</h4><p class="sub">Valores de cada componente y su relación con el promedio del año (1.0 = igual al promedio).</p><div class="tw"><table class="t"><thead><tr><th>Mes</th><th>Alcance</th><th>Intención</th><th>× año</th><th>Consideración</th><th>× año</th><th>CPM</th><th>× año</th><th>IEC</th><th>Lectura</th></tr></thead><tbody>
+    ${valid.map((r) => { const [lt, bg, fg] = lect(r.v); return `<tr><td><b>${MESL[+r.m.slice(5) - 1]}</b></td><td>${F.i(u.mes.reach[r.m])}</td><td>${F.p2(r.ti)}</td><td class="mu">${F.d2(r.a)}</td><td>${F.d2(r.tc)}</td><td class="mu">${F.d2(r.c)}</td><td>${F.usd2(r.cpm)}</td><td class="mu">${F.d2(r.e)}</td><td><b>${F.i(r.v)}</b></td><td><span class="pill" style="background:${bg};color:${fg}">${lt}</span></td></tr>`; }).join('')}</tbody></table></div></section>
+  <div class="rigor"><b>Rigor del cálculo</b><ul>
+    <li>Fuente única: los datos diarios de Meta Ads de la hoja de ${b.nombre}; el alcance de cada mes es el de usuarios únicos que reporta Meta para ese mes, sin sumar días ni redes.</li>
+    <li>Se excluyen los meses con menos del 2% de las impresiones del mes promedio${E.ms.length < 12 ? ` (${lista(MONTHS.filter((m) => !E.ms.includes(m)).map((m) => MESL[+m.slice(5) - 1]))})` : ''}, porque un volumen tan bajo no permite una lectura estable.</li>
+    <li>${u.clics === 'Clics' ? 'Kimby reporta clics totales; la intención se calcula con esa métrica de forma consistente en todos los meses.' : 'La intención usa clics en el enlace, la acción más cercana a la compra que registra Meta.'}${b.ultra ? ' En Delicia, los meses de abril a septiembre reflejan solo la pauta de marca porque ULTRA se reporta por separado.' : ''}${b.id === 'tiptop' ? ' YouTube y Display se reportan en la sección de plataformas y no entran en el índice para mantener una sola fuente comparable.' : ''}</li>
+    <li>Cada componente se limita a 2 veces el promedio y los pesos (50/30/20) son fijos para todo el año y las tres marcas.</li></ul></div>`;
+  const vals = E.rows.map((r) => r ? r.v : null), mn = Math.min(...vals.filter((v) => v != null)), mx = Math.max(...vals.filter((v) => v != null));
+  mk($('#cIEC'), { type: 'bar', data: { labels: MES, datasets: [{ label: 'IEC', data: E.rows.map((r) => r ? [100, r.v] : null), backgroundColor: E.rows.map((r) => !r ? 'transparent' : r.v >= 105 ? P[0] : r.v >= 95 ? P[1] : '#C9CED6'), borderRadius: 4, borderSkipped: false, barPercentage: .7 }] },
+    options: { plugins: { legend: { display: false }, ultra: ultraOpt(b), base: { y: 100 }, vals: { on: true, values: vals }, tooltip: { callbacks: { label: (c) => { const r = E.rows[c.dataIndex]; return r ? ` IEC: ${F.i(r.v)} (${lect(r.v)[0].toLowerCase()})` : ''; }, afterBody: (it) => { const r = E.rows[it[0].dataIndex]; return r ? [`Intención: ${F.p2(r.ti)} (${F.d2(r.a)} × año)`, `Consideración: ${F.d2(r.tc)} (${F.d2(r.c)} × año)`, `CPM: ${F.usd2(r.cpm)} (${F.d2(r.e)} × año)`] : ''; } } } },
+      scales: { x: xM, y: { min: Math.floor(Math.min(mn, 100) / 10) * 10 - 10, max: Math.ceil(Math.max(mx, 100) / 10) * 10 + 10, grid: { color: 'rgba(20,26,36,.08)' }, border: { display: false }, title: { display: true, text: 'IEC', font: { weight: '700' } } } } } });
 }
 
-// ---------- Hallazgos ----------
+// ---------- 06 Hallazgos ----------
 function drawFinds() {
   const u = unit(), S = allS[u.nombre], P = pal(), mo = S.mo, act = S.act, T = S.T;
   const er = S.er, ctr = S.ctr, cpm = S.cpm;
