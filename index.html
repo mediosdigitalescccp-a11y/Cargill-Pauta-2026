@@ -446,6 +446,18 @@ body,#panel,.hero,.sec,.kpi,.card{transition:background-color .5s,border-color .
 .tabs .bar{position:absolute;left:0;bottom:-3px;height:3px;width:0;background:#fff;opacity:.85;transition:width .15s linear}
 @media (max-width:1180px){.nb{display:none}}
 @media (max-width:640px){.tab{padding-right:10px}.jump span{display:none}}
+
+/* Portadilla cuadrada */
+.hero{grid-template-columns:150px minmax(0,1fr) 290px;align-items:center;gap:32px}
+.hero .t{align-self:center}
+.hero .side{align-self:center;border-top:2px solid var(--gold);border-bottom:0}
+.hero .side div,body[data-b="kimby"] .hero .side div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;min-height:38px;padding:8px 0}
+.hero .side small,.hero .side b{white-space:nowrap}
+.hero .side b{font-size:14.5px}
+.hero p{text-align:left;max-width:none}
+.hero p::first-letter{font-size:50px;line-height:.8;margin:5px 10px 0 0}
+@media (max-width:1180px){.hero{grid-template-columns:130px minmax(0,1fr)}.hero img{width:130px;height:130px}.hero .side{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}}
+@media (max-width:640px){.hero{grid-template-columns:1fr}.hero .side{grid-template-columns:1fr}.hero .side small,.hero .side b{white-space:normal}}
 </style>
 </head>
 <body data-b="kimby"><div class="prog" id="prog"></div>
@@ -495,7 +507,7 @@ const DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', '
 const nf = (d) => new Intl.NumberFormat('en-US', { maximumFractionDigits: d, minimumFractionDigits: d });
 const F = { i: (v) => nf(0).format(v), d1: (v) => nf(1).format(v), d2: (v) => nf(2).format(v), usd: (v) => '$' + nf(v < 1 ? 3 : 2).format(v), usd0: (v) => '$' + nf(0).format(v), usd2: (v) => '$' + nf(2).format(v),
   p: (v) => nf(1).format(v * 100) + '%', p0: (v) => nf(0).format(v * 100) + '%', p2: (v) => nf(2).format(v * 100) + '%',
-  M: (v) => v >= 1e6 ? nf(1).format(v / 1e6) + ' M' : v >= 1e3 ? nf(1).format(v / 1e3) + ' mil' : nf(0).format(v) };
+  M: (v) => v >= 1e6 ? nf(1).format(v / 1e6) + '\u00a0M' : v >= 1e3 ? nf(1).format(v / 1e3) + '\u00a0mil' : nf(0).format(v) };
 const mesDe = (s) => MESL[+s.slice(5, 7) - 1];
 const fechaL = (s) => +s.slice(8, 10) + ' de ' + mesDe(s);
 const lista = (a) => a.join(', ').replace(/, ([^,]*)$/, ' y $1');
@@ -651,7 +663,7 @@ function render() {
     : b.id === 'delicia'
       ? `Delicia tuvo un alcance promedio de <b>${F.i(S.reachAvg)}</b> por mes en Facebook e Instagram, con <b>${F.M(T.imp)}</b> impresiones y <b>${F.M(T.eng)}</b> interacciones. De abril a septiembre la marca convivió con la campaña de ULTRA, que se reporta por separado.`
       : `Tip-Top integró Meta, YouTube y Display: un alcance promedio de <b>${F.i(S.reachAvg)}</b> por mes en Meta, <b>${F.M(Y.vv)}</b> reproducciones en YouTube y <b>${F.M(G.clk)}</b> clics en Display, sobre <b>${F.M(T.imp + Y.imp + G.imp)}</b> impresiones en total.`;
-  const side = [['Inversión', F.usd0(T.cost + (Y ? Y.cost + G.cost : 0))], ['Meses con pauta', S.act.length], ['Alcance prom. mensual', F.M(S.reachAvg)], ['Canales', tt ? 'Meta · YouTube · Display' : 'Facebook · Instagram']];
+  const side = [['Inversión', F.usd0(T.cost + (Y ? Y.cost + G.cost : 0))], ['Meses con pauta', S.act.length], ['Alcance prom. mensual', F.M(S.reachAvg).replace(' mil', '\u00a0mil')], ['Canales', tt ? 'Meta · YouTube · Display' : 'Facebook · Instagram']];
   const lineSel = b.lineas.length > 1 ? `<div class="ctrl" style="margin:16px 0 0"><span class="lbl">Línea</span><div class="seg" id="segLine">${b.lineas.map((x, i) => `<button data-i="${i}" class="${i === state.line ? 'on' : ''}">${x.nombre}</button>`).join('')}</div><span class="nt">Cada línea se analiza por separado; sus alcances no se suman porque comparten usuarios.</span></div>` : '';
   const months = S.act;
   const perSeg = `<div class="seg scroll" id="segPer"><button data-m="all" class="${state.per === 'all' ? 'on' : ''}">Todo el año</button>${MONTHS.map((m, i) => `<button data-m="${m}" ${months.includes(m) ? '' : 'disabled'} class="${state.per === m ? 'on' : ''}">${MES[i]}</button>`).join('')}</div>`;
