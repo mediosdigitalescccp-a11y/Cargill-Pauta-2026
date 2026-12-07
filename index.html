@@ -386,6 +386,24 @@ footer svg circle{fill:var(--gold)}
 @media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:36px}.hero .side{grid-template-columns:1fr!important;width:100%}}
 @media (max-width:1180px){.ir .n small{display:none}}
 @media (max-width:640px){.hero p::first-letter{font-size:44px}.sec .rh span:last-child{display:none}}
+
+/* Índice fijo tipo libro */
+.sec,#panel{scroll-margin-top:60px}
+.toc{position:fixed;left:22px;top:50%;transform:translateY(-50%);z-index:40;width:200px;background:rgba(11,16,23,.92);border:1px solid rgba(201,169,97,.3);border-radius:4px;padding:16px 16px 12px;backdrop-filter:blur(6px);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.toc h5{margin:0 0 10px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.toc h5 button{display:none;border:0;background:none;color:var(--muted);font:inherit;font-size:16px;cursor:pointer}
+.toc .tch{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;cursor:pointer;color:rgba(237,231,218,.7);font-size:12px;font-weight:700;padding:7px 0 5px;border-top:1px solid var(--line)}
+.toc .tch i{font-style:normal;color:var(--gold);display:inline-block;width:30px;font-size:11px}
+.toc .tch.on{color:#F4EFE4}
+.toc ol{list-style:none;margin:0 0 4px;padding:0 0 0 30px;display:none}
+.toc .tch.on+ol{display:block}
+.toc ol a{display:flex;gap:8px;color:rgba(237,231,218,.55);text-decoration:none;font-size:11.5px;font-weight:600;padding:4px 0}
+.toc ol a span{color:rgba(201,169,97,.7);font-variant-numeric:tabular-nums}
+.toc ol a:hover,.toc ol a.on{color:var(--gold2)}
+.toc ol a.on{box-shadow:inset 2px 0 0 var(--gold);padding-left:8px}
+.toc .top{display:block;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);text-decoration:none;font-weight:600}
+.tocb{display:none;position:fixed;right:16px;bottom:16px;z-index:41;border:1px solid var(--gold);background:#0B1017;color:var(--gold2);font:inherit;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:11px 16px;border-radius:3px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+@media (max-width:1779px){.toc{display:none;left:auto;right:16px;top:auto;bottom:66px;transform:none;width:240px}.toc.open{display:block}.toc h5 button{display:block}.tocb{display:block}}
 </style>
 </head>
 <body data-b="kimby"><div class="prog" id="prog"></div>
@@ -406,6 +424,7 @@ footer svg circle{fill:var(--gold)}
 </header>
 <nav class="tabs" aria-label="Marcas"><div class="wrap" id="tabs"></div></nav>
 <main class="wrap" id="panel"></main>
+<nav class="toc" id="toc" aria-label="Índice"></nav><button class="tocb" id="tocb" aria-controls="toc">Índice</button>
 <div class="wrap">
   <details class="notes">
     <summary>Notas sobre las cifras</summary>
@@ -563,6 +582,18 @@ addEventListener('scroll', () => { const h = document.documentElement, p = h.scr
   let cur = null; JUMPS.forEach(([id]) => { const s = document.getElementById(id); if (s && s.getBoundingClientRect().top < 140) cur = id; });
   document.querySelectorAll('.jump').forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + cur)); }, { passive: true });
 
+
+// ---------- Índice fijo ----------
+const TOCS = [['m-gen', 'Métricas generales'], ['m-gra', 'Gráficos generales'], ['m-obj', 'Objetivos'], ['m-pla', 'Plataformas'], ['m-efe', 'Efectividad'], ['m-hal', 'Hallazgos']];
+const drawToc = () => { $('#toc').innerHTML = `<h5>Índice<button type="button" aria-label="Cerrar" data-x>×</button></h5>` + D.marcas.map((m, k) => `<button type="button" class="tch${m.id === state.b ? ' on' : ''}" data-tb="${m.id}"><i>${['I', 'II', 'III'][k]}</i>${m.nombre}</button><ol>${TOCS.map(([h, t], j) => `<li><a href="#${h}" data-h="${h}"><span>0${j + 1}</span>${t}</a></li>`).join('')}</ol>`).join('') + '<a class="top" href="#portada">↑ Portada</a>'; };
+$('#toc').addEventListener('click', (e) => { if (e.target.closest('[data-x]')) { $('#toc').classList.remove('open'); return; }
+  const c = e.target.closest('[data-tb]'); if (c) { if (c.dataset.tb !== state.b) { state.b = c.dataset.tb; state.line = 0; state.pl = 'all'; state.per = 'all'; render(); } drawToc(); $('#panel').scrollIntoView({ behavior: 'smooth' }); return; }
+  if (e.target.closest('a') && matchMedia('(max-width:1779px)').matches) $('#toc').classList.remove('open'); });
+$('#tocb').addEventListener('click', () => $('#toc').classList.toggle('open'));
+addEventListener('scroll', () => { let cur = null; TOCS.forEach(([id]) => { const s = document.getElementById(id); if (s && s.getBoundingClientRect().top < 160) cur = id; });
+  document.querySelectorAll('.toc ol a').forEach((a) => a.classList.toggle('on', a.dataset.h === cur)); }, { passive: true });
+document.addEventListener('click', (e) => { if (e.target.closest('[data-go]')) setTimeout(drawToc, 0); });
+drawToc();
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (!b) return; state.b = b.dataset.go; state.line = 0; state.pl = 'all'; state.per = 'all'; render(); $('#panel').scrollIntoView({ behavior: 'smooth' }); });
 
 // ---------- Panel de marca ----------
