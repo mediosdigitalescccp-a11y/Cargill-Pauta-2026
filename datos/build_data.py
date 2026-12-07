@@ -76,7 +76,7 @@ delicia = dict(id='delicia', nombre='Delicia',
     mes=dict(reach=mes(V('Data_Meta_Global_Ads_O1_Y20.json'), 1), frec=mes(V('Data_Meta_Global_Ads_O1_Y20.json'), 5), cpm=mes(V('Data_Meta_Global_Ads_O1_Y20.json'), 9),
              reach_fb=mes(V('Data_FB_Global_Ads_O1_Y20.json'), 1), reach_ig=mes(V('Data_IG_Global_Ads_O1_Y20.json'), 1)),
     dem=dem(V('Data_Meta_Global_Ads_AJ1_AU30.json'), 1),
-    cre=creativos(V('del_cre.json')[1:], 0, dict(url=1, nombre=2, plat=3, imp=5, ext=6))[:40],
+    cre=creativos(V('del_cre.json')[1:], 0, dict(url=1, nombre=2, plat=3, imp=5, ext=6)),
     ext='Interacciones', clics='Clics en el enlace', video=True)
 
 # ---------- Kimby ----------
@@ -89,7 +89,7 @@ def kimby(main, cre, nombre, dem_ci):
         dia=meta_dia(m[1:], 1, dict(reach=2, imp=3, eng=4, cost=7, lc=5, vid=9, thru=10)),
         mes=dict(reach=mes(m[1:], 19), frec=mes(c[1:], 10), cpm=mes(c[1:], 14)), igv=dict(igv),
         dem=dem(V('Data_DEM_FB_Ads_A1_AE40.json'), dem_ci),
-        cre=creativos(c[1:], 1, dict(url=1, nombre=2, plat=3, imp=5, ext=6))[:40],
+        cre=creativos(c[1:], 1, dict(url=1, nombre=2, plat=3, imp=5, ext=6)),
         ext=None, clics='Clics', video=True)
 kp = kimby('kp_main.json', 'kp_cre.json', 'Kimby Pollo', 1)
 ke = kimby('ke_main.json', 'ke_cre.json', 'Kimby Embutido', 14)
@@ -109,7 +109,7 @@ for a in cre_fb + cre_ig:
     b['imp'] += a['imp']; b['fb'] += a['fb']; b['ig'] += a['ig']; b['dias'] = max(b['dias'], a['dias'])
     b['desde'] = min(b['desde'], a['desde']); b['hasta'] = max(b['hasta'], a['hasta'])
     if a['hasta'] >= b['hasta'] and a['url']: b['url'] = a['url']
-tcre = sorted(cm.values(), key=lambda x: -x['imp'])[:40]
+tcre = sorted(cm.values(), key=lambda x: -x["imp"])
 tdem = V('Data_DEM_FB_Ads_A1_BB60.json')
 tiptop = dict(id='tiptop', nombre='Tip-Top', dia=tt_dia, igv=dict(igv),
     mes=dict(reach=mes(t[1:], 26), reach_fb=mes(t[1:], 48), reach_ig=mes(t[1:], 69), frec=mes(fc[1:], 1), cpm=mes(fc[1:], 5)),
@@ -127,14 +127,15 @@ vids = collections.defaultdict(lambda: [0, 0, '9', '0'])
 for r in y[1:]:
     if es_fecha(g(r, 11)):
         v = vids[g(r, 13)]; v[0] += I(g(r, 14)); v[1] += I(g(r, 15)); v[2] = min(v[2], g(r, 11)); v[3] = max(v[3], g(r, 11))
-yt['cre'] = sorted([dict(id=k, vv=a[0], imp=a[1], desde=a[2], hasta=a[3]) for k, a in vids.items() if k], key=lambda x: -x['vv'])
+YT_TIT = {'-CyMf4tw7ck': 'Transformá tus mejores momentos en experiencias llenas de sabor', 'U2xlBwKhSPg': 'Nuevo sabor', 'hcLH9AvKyz8': '¡Llená de sabor tus momentos favoritos!', 'hdfHafmpY-8': '¡Lo bueno se hace esperar!', 'M0WsH-RX7BA': '¡Sabor y frescura que se siente en cada platillo!', 'PPdSkGUeRug': 'Tip´s-Top que saben mejor con Torta Española', '6omKnbuT1eo': 'Qué bien sabe la Navidad', 'np9cANWkb94': 'Nuevo Pollo Entero sabor Gravy | Tip-Top', '3cNp_VtVrIw': 'Tip´s-Top que saben mejor con Torta Española', 'w9dd2bci8yU': '¡Lo bueno se hace esperar!', '03FzfMuatpI': 'Hack para ser el mejor chef esta temporada'}
+yt['cre'] = sorted([dict(id=k, tit=YT_TIT.get(k, ''), vv=a[0], imp=a[1], desde=a[2], hasta=a[3]) for k, a in vids.items() if k], key=lambda x: -x['vv'])
 gdn = dict(dia=ga_dia(d, [('uu', 2), ('imp', 3), ('cost', 4), ('clk', 5)]),
     mes=dict(cpm=mes(d[1:], 16), frec=mes(d[1:], 20), usuarios=mes(d[1:], 24)), dem=dem(gd, 26))
 ban = collections.defaultdict(lambda: [0, 0, '9', '0'])
 for r in d[1:]:
     if es_fecha(g(r, 10)) and g(r, 11):
         b = ban[g(r, 11)]; b[0] += I(g(r, 12)); b[1] += I(g(r, 13)); b[2] = min(b[2], g(r, 10)); b[3] = max(b[3], g(r, 10))
-gdn['cre'] = sorted([dict(url=k, imp=a[0], clk=a[1], desde=a[2], hasta=a[3]) for k, a in ban.items()], key=lambda x: -x['imp'])[:24]
+gdn['cre'] = sorted([dict(url=k, imp=a[0], clk=a[1], desde=a[2], hasta=a[3]) for k, a in ban.items()], key=lambda x: -x["imp"])
 tiptop['yt'] = yt; tiptop['gdn'] = gdn
 
 # Alcance anual (Meta): desglose por género del alcance único del año
