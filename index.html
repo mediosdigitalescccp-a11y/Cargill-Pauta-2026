@@ -403,10 +403,12 @@ footer svg circle{fill:var(--gold)}
 .toc ol a.on{box-shadow:inset 2px 0 0 var(--gold);padding-left:8px}
 .toc .top{display:block;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);text-decoration:none;font-weight:600}
 .tocb{display:none;position:fixed;right:16px;bottom:16px;z-index:41;border:1px solid var(--gold);background:#0B1017;color:var(--gold2);font:inherit;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:11px 16px;border-radius:3px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-@media (max-width:1779px){.toc{display:none;left:auto;right:16px;top:auto;bottom:66px;transform:none;width:240px}.toc.open{display:block}.toc h5 button{display:block}.tocb{display:block}}
+.toc{display:none}.toc.fit{display:block}
+.tw,.scroll{scrollbar-color:rgba(201,169,97,.45) transparent}.tw::-webkit-scrollbar{height:8px}.tw::-webkit-scrollbar-thumb{background:rgba(201,169,97,.45);border-radius:4px}.tw::-webkit-scrollbar-track{background:transparent}
 </style>
 </head>
 <body data-b="kimby"><div class="prog" id="prog"></div>
+<nav class="tabs" aria-label="Marcas"><div class="wrap" id="tabs"></div></nav>
 <header class="cover" id="portada">
   <div class="wrap">
     <div class="cover-top"><span class="um"><img src="img/logo_cccp_um.png" alt="CCCP UM"></span><span class="eyebrow">Informe anual de pauta digital · Enero a diciembre 2026</span></div>
@@ -422,9 +424,8 @@ footer svg circle{fill:var(--gold)}
     <section class="cmp" id="cmp"><div class="cmp-h"><div><small>Comparativo entre marcas</small><h3>Mes a mes en 2026</h3></div><div class="cseg" id="cmpSeg"></div></div><p class="cmp-n" id="cmpN"></p><div class="ch" style="height:280px;min-height:280px"><canvas id="cCmp"></canvas></div></section>
   </div>
 </header>
-<nav class="tabs" aria-label="Marcas"><div class="wrap" id="tabs"></div></nav>
 <main class="wrap" id="panel"></main>
-<nav class="toc" id="toc" aria-label="Índice"></nav><button class="tocb" id="tocb" aria-controls="toc">Índice</button>
+<nav class="toc" id="toc" aria-label="Índice"></nav>
 <div class="wrap">
   <details class="notes">
     <summary>Notas sobre las cifras</summary>
@@ -588,8 +589,10 @@ const TOCS = [['m-gen', 'Métricas generales'], ['m-gra', 'Gráficos generales']
 const drawToc = () => { $('#toc').innerHTML = `<h5>Índice<button type="button" aria-label="Cerrar" data-x>×</button></h5>` + D.marcas.map((m, k) => `<button type="button" class="tch${m.id === state.b ? ' on' : ''}" data-tb="${m.id}"><i>${['I', 'II', 'III'][k]}</i>${m.nombre}</button><ol>${TOCS.map(([h, t], j) => `<li><a href="#${h}" data-h="${h}"><span>0${j + 1}</span>${t}</a></li>`).join('')}</ol>`).join('') + '<a class="top" href="#portada">↑ Portada</a>'; };
 $('#toc').addEventListener('click', (e) => { if (e.target.closest('[data-x]')) { $('#toc').classList.remove('open'); return; }
   const c = e.target.closest('[data-tb]'); if (c) { if (c.dataset.tb !== state.b) { state.b = c.dataset.tb; state.line = 0; state.pl = 'all'; state.per = 'all'; render(); } drawToc(); $('#panel').scrollIntoView({ behavior: 'smooth' }); return; }
-  if (e.target.closest('a') && matchMedia('(max-width:1779px)').matches) $('#toc').classList.remove('open'); });
-$('#tocb').addEventListener('click', () => $('#toc').classList.toggle('open'));
+  });
+// Solo se muestra cuando cabe en el margen, sin tapar el contenido
+const fitToc = () => { const m = ($('#panel').getBoundingClientRect().left); $('#toc').classList.toggle('fit', m >= 250); };
+addEventListener('resize', fitToc); fitToc();
 addEventListener('scroll', () => { let cur = null; TOCS.forEach(([id]) => { const s = document.getElementById(id); if (s && s.getBoundingClientRect().top < 160) cur = id; });
   document.querySelectorAll('.toc ol a').forEach((a) => a.classList.toggle('on', a.dataset.h === cur)); }, { passive: true });
 document.addEventListener('click', (e) => { if (e.target.closest('[data-go]')) setTimeout(drawToc, 0); });
