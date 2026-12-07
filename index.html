@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<title>Cargill · Informe anual 2026</title>
+<title>Cargill · Paid Media 2026</title>
 <meta name="description" content="Informe anual 2026 de pauta digital de Kimby, Delicia y Tip-Top (Cargill Nicaragua).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,8 +36,8 @@ h1,h2,h3,h4,p{margin:0}
 .cover h1 span{display:block;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#FFC501;margin-bottom:12px}
 .cover .bajada{margin-top:12px;max-width:820px;color:rgba(255,255,255,.78);font-size:14.5px;line-height:1.65}
 .idx{margin-top:26px;border:1px solid rgba(255,255,255,.12);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.03)}
-.idx-h{display:grid;grid-template-columns:56px 260px repeat(4,minmax(0,1fr)) 130px;gap:14px;padding:10px 18px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);border-bottom:1px solid rgba(255,255,255,.1)}
-.ir{display:grid;grid-template-columns:56px 260px repeat(4,minmax(0,1fr)) 130px;gap:14px;align-items:center;width:100%;padding:14px 18px;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.08);color:#fff;font:inherit;text-align:left;cursor:pointer;transition:background .15s}
+.idx-h{display:grid;grid-template-columns:48px 240px repeat(4,minmax(0,1fr)) 130px 120px;gap:14px;padding:10px 18px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);border-bottom:1px solid rgba(255,255,255,.1)}
+.ir{display:grid;grid-template-columns:48px 240px repeat(4,minmax(0,1fr)) 130px 120px;gap:14px;align-items:center;width:100%;padding:14px 18px;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.08);color:#fff;font:inherit;text-align:left;cursor:pointer;transition:background .15s}
 .ir:last-child{border-bottom:0}
 .ir:hover{background:rgba(255,255,255,.06)}
 .ir .n{font-size:22px;font-weight:800;color:rgba(255,255,255,.35)}
@@ -172,6 +172,7 @@ table.t td.mu{color:var(--muted)}
 .cre .play svg{width:22px;height:22px;margin-left:3px}
 .cre .play.yt{background:#E00000;border-color:#E00000;border-radius:14px;width:64px;height:44px;margin:-22px 0 0 -32px}
 .cre a.th{display:grid}
+.cre .th.vd .ph,.cre a.th .ph{padding-top:84px}
 .cre .tag{position:absolute;right:8px;top:8px;z-index:3;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.92);color:var(--ink);border-radius:6px;padding:3px 7px}
 .cre .bd{padding:10px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
 .cre .nm{font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--fg);word-break:break-word;line-height:1.35;min-height:2.7em}
@@ -248,18 +249,49 @@ footer p b{color:var(--fg)}
 @media (max-width:1180px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.cres{grid-template-columns:repeat(3,minmax(0,1fr))}.idx-h{display:none}.ir{grid-template-columns:40px minmax(0,1fr) repeat(2,minmax(0,1fr));row-gap:10px}.ir .m small{display:block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:2px}.ir .go{display:none}.hero{grid-template-columns:150px 1fr}.hero img{width:150px;height:150px}.hero .side{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:900px){.g2,.g3,.finds,.what,.comps{grid-template-columns:1fr}.res,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.st:nth-child(2){border-right:0}.st:nth-child(-n+2){border-bottom:1px solid var(--line)}.st:nth-child(2)::after{display:none}.hero{grid-template-columns:1fr}.hero img{width:120px;height:120px}.ir{grid-template-columns:34px minmax(0,1fr) minmax(0,1fr)}.ir .nm{grid-column:2/-1}.ir .m{grid-column:auto}.ir .n{grid-row:span 3}}
 @media (max-width:640px){.wrap{padding:0 16px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cres{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi b{font-size:19px}.vs .r,.vs .hd{grid-template-columns:86px 1fr 1fr}.ch,.ch.tall{height:260px;min-height:260px}.hb{grid-template-columns:92px 1fr 40px}.jump{display:none}.hero .side{grid-template-columns:repeat(2,minmax(0,1fr))}.sec .no{font-size:30px}.sec h3{font-size:18px}.res{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.st{border-right:0;border-bottom:1px solid var(--line)}.st::after{display:none}.ob .mm{grid-template-columns:1fr 1fr}}
+
+.cover h1 em{font-style:normal;background:linear-gradient(90deg,#FFC501,#FF4D3D,#FFC501);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+.cover h1{font-size:clamp(36px,5.4vw,68px)!important}
+.lema{margin-top:8px;font-size:clamp(15px,1.6vw,19px);font-weight:600;color:rgba(255,255,255,.88)}
+.ir .sp{height:38px;position:relative}
+.ir .sp canvas{position:absolute;inset:0}
+.ir{position:relative}
+.ir::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--bc);transition:width .2s}
+.ir:hover::before{width:4px}
+.cmp{margin-top:18px;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px;background:rgba(255,255,255,.03)}
+.cmp-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.cmp-h small{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#FFC501}
+.cmp-h h3{font-size:18px;font-weight:800;margin-top:4px}
+.cseg{display:inline-flex;gap:4px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:3px;overflow-x:auto;max-width:100%}
+.cseg button{border:0;background:transparent;color:rgba(255,255,255,.7);font:inherit;font-size:12px;font-weight:700;padding:7px 12px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.cseg button.on{background:#fff;color:#141A24}
+.cmp-n{font-size:12px;color:rgba(255,255,255,.62);margin:8px 0 10px;line-height:1.5}
+/* Dinamismo */
+.card,.kpi,.ob,.fnd,.cp,.cre{transition:transform .2s ease,box-shadow .2s ease}
+.card:hover,.kpi:hover,.ob:hover,.fnd:hover,.cp:hover,.cre:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,26,36,.10)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.vs .b i,.hb i,.ob .sh i,.gbar i,.cre .pl i{transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.rv:not(.in) .vs .b i,.rv:not(.in) .hb i,.rv:not(.in) .sh i,.rv:not(.in) .gbar i{width:0!important}
+.jump.on{color:#fff;background:rgba(255,255,255,.14)}
+.prog{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,#FFC501,#E8000F);z-index:60}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.cover h1 em{animation:none}}
+@media (max-width:1180px){.ir .sp{display:none}}
 </style>
 </head>
-<body data-b="kimby">
+<body data-b="kimby"><div class="prog" id="prog"></div>
 <header class="cover" id="portada">
   <div class="wrap">
     <div class="cover-top"><span class="um"><img src="img/logo_cccp_um.png" alt="CCCP UM"></span><span class="eyebrow">Informe anual de pauta digital · Enero a diciembre 2026</span></div>
-    <h1><span>Cargill Nicaragua</span>Pauta digital 2026: resultados y efectividad</h1>
+    <h1><span>Cargill Nicaragua</span>Paid Media <em>2026</em></h1>
+    <p class="lema">Resultados y efectividad de la pauta digital de Kimby, Delicia y Tip-Top</p>
     <p class="bajada" id="bajada"></p>
     <nav class="idx" aria-label="Índice">
-      <div class="idx-h"><span>N.º</span><span>Marca</span><span>Alcance promedio mensual</span><span>Impresiones</span><span>Inversión</span><span>Efectividad (intención)</span><span></span></div>
+      <div class="idx-h"><span>N.º</span><span>Marca</span><span>Alcance promedio mensual</span><span>Impresiones</span><span>Inversión</span><span>Efectividad (intención)</span><span>Inversión por mes</span><span></span></div>
       <div id="brands"></div>
     </nav>
+    <section class="cmp" id="cmp"><div class="cmp-h"><div><small>Comparativo entre marcas</small><h3>Mes a mes en 2026</h3></div><div class="cseg" id="cmpSeg"></div></div><p class="cmp-n" id="cmpN"></p><div class="ch" style="height:280px;min-height:280px"><canvas id="cCmp"></canvas></div></section>
   </div>
 </header>
 <nav class="tabs" aria-label="Marcas"><div class="wrap" id="tabs"></div></nav>
@@ -306,7 +338,8 @@ const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.
 Chart.defaults.font.family = 'Montserrat'; Chart.defaults.font.size = 11; Chart.defaults.color = '#5F6672';
 Chart.defaults.plugins.legend.labels.boxWidth = 10; Chart.defaults.plugins.legend.labels.boxHeight = 10; Chart.defaults.plugins.legend.labels.usePointStyle = true;
 Chart.defaults.plugins.tooltip.backgroundColor = '#141A24'; Chart.defaults.plugins.tooltip.padding = 10; Chart.defaults.plugins.tooltip.titleFont = { weight: '800' };
-Chart.defaults.maintainAspectRatio = false; Chart.defaults.animation = false; Chart.defaults.layout.padding = { top: 6, right: 4 };
+Chart.defaults.maintainAspectRatio = false; Chart.defaults.animation = { duration: 800, easing: 'easeOutQuart' }; Chart.defaults.layout.padding = { top: 6, right: 6, left: 8 };
+if (document.fonts) document.fonts.ready.then(() => Chart.instances && Object.values(Chart.instances).forEach((c) => c.update('none')));
 
 // ---------- Agregación ----------
 const IDX = { reach: 3, imp: 4, eng: 5, cost: 6, clk: 7, vid: 8, thru: 9 };
@@ -373,13 +406,52 @@ const invMarca = (m) => m.lineas.reduce((a, u) => a + allS[u.nombre].T.cost + (u
 const impMarca = (m) => m.lineas.reduce((a, u) => a + allS[u.nombre].T.imp + (u.yt ? ytT(u).imp + gdT(u).imp : 0), 0);
 const totInv = D.marcas.reduce((a, m) => a + invMarca(m), 0), totImp = D.marcas.reduce((a, m) => a + impMarca(m), 0);
 $('#bajada').innerHTML = `Lectura estratégica del año para <b>Kimby</b> (pollo y embutido), <b>Delicia</b> y <b>Tip-Top</b> en Meta, YouTube y Display: <b>${F.M(totImp)}</b> impresiones con una inversión de <b>${F.usd0(totInv)}</b>. Cada marca se presenta por separado con sus métricas generales, objetivos, plataformas y su índice de efectividad hacia la decisión de compra.`;
+const BC = { kimby: '#FFC501', delicia: '#FF3B47', tiptop: '#FF8A3D' };
 $('#brands').innerHTML = D.marcas.map((m, k) => {
   const al = m.lineas.length > 1 ? m.lineas.map((u) => `${u.nombre.replace('Kimby ', '')} ${F.M(allS[u.nombre].reachAvg)}`).join(' · ') : F.M(allS[m.lineas[0].nombre].reachAvg);
   const ti = m.lineas.map((u) => `${m.lineas.length > 1 ? u.nombre.replace('Kimby ', '') + ' ' : ''}${F.p(allS[u.nombre].T.clk / u.alcance_anual)}`).join(' · ');
-  return `<button class="ir" data-go="${m.id}"><span class="n">0${k + 1}</span><span class="nm"><img src="${LOGO[m.id]}" alt="${m.nombre}"><span><b>${m.nombre}</b><small>${m.id === 'kimby' ? 'Pollo y embutido · Meta' : m.id === 'delicia' ? 'Meta · Facebook e Instagram' : 'Meta, YouTube y Display'}</small></span></span>
-    <span class="m"><small>Alcance promedio mensual</small><b class="num">${al}</b><em>usuarios únicos por mes en Meta</em></span><span class="m"><small>Impresiones</small><b class="num">${F.M(impMarca(m))}</b><em>${m.id === 'tiptop' ? 'Meta, YouTube y Display' : 'Facebook e Instagram'}</em></span><span class="m"><small>Inversión</small><b class="num">${F.usd0(invMarca(m))}</b><em>enero a diciembre</em></span><span class="m"><small>Efectividad (intención)</small><b class="num">${ti}</b><em>de usuarios con clic</em></span><span class="go">Ver informe →</span></button>`; }).join('');
+  return `<button class="ir" data-go="${m.id}" style="--bc:${BC[m.id]}"><span class="n">0${k + 1}</span><span class="nm"><img src="${LOGO[m.id]}" alt="${m.nombre}"><span><b>${m.nombre}</b><small>${m.id === 'kimby' ? 'Pollo y embutido · Meta' : m.id === 'delicia' ? 'Meta · Facebook e Instagram' : 'Meta, YouTube y Display'}</small></span></span>
+    <span class="m"><small>Alcance promedio mensual</small><b class="num">${al}</b><em>usuarios únicos por mes en Meta</em></span><span class="m"><small>Impresiones</small><b class="num">${F.M(impMarca(m))}</b><em>${m.id === 'tiptop' ? 'Meta, YouTube y Display' : 'Facebook e Instagram'}</em></span><span class="m"><small>Inversión</small><b class="num">${F.usd0(invMarca(m))}</b><em>enero a diciembre</em></span><span class="m"><small>Efectividad (intención)</small><b class="num">${ti}</b><em>de usuarios con clic</em></span><span class="sp"><canvas id="sp-${m.id}"></canvas></span><span class="go">Ver informe →</span></button>`; }).join('');
 const JUMPS = [['m-gen', 'Métricas'], ['m-gra', 'Gráficos'], ['m-obj', 'Objetivos'], ['m-pla', 'Plataformas'], ['m-efe', 'Efectividad'], ['m-hal', 'Hallazgos']];
 $('#tabs').innerHTML = D.marcas.map((m) => `<button class="tab" data-go="${m.id}"><img src="${LOGO[m.id]}" alt="">${m.nombre}</button>`).join('') + '<span class="sp"></span>' + JUMPS.map(([h, t]) => `<a class="jump" href="#${h}">${t}</a>`).join('');
+
+// ---------- Portada interactiva ----------
+const monU = (u) => { const mo = byMonth(u.dia), y = u.yt ? MONTHS.map((m) => gsum(u.yt.dia.filter((r) => r[0].startsWith(m)), YC)) : null, g = u.gdn ? MONTHS.map((m) => gsum(u.gdn.dia.filter((r) => r[0].startsWith(m)), GC)) : null;
+  return { cost: MONTHS.map((m, i) => mo[m].cost + (y ? y[i].cost + g[i].cost : 0)), imp: MONTHS.map((m, i) => mo[m].imp + (y ? y[i].imp + g[i].imp : 0)), eng: MONTHS.map((m) => mo[m].eng), reach: MONTHS.map((m) => u.mes.reach[m] || null) }; };
+D.marcas.forEach((m) => { const a = m.lineas.map(monU), v = MONTHS.map((_, i) => a.reduce((s, x) => s + x.cost[i], 0));
+  new Chart($('#sp-' + m.id), { type: 'line', data: { labels: MES, datasets: [{ data: v, borderColor: BC[m.id], backgroundColor: BC[m.id] + '33', fill: true, borderWidth: 2, pointRadius: 0, tension: .35 }] }, options: { layout: { padding: 2 }, plugins: { legend: { display: false }, tooltip: { enabled: false } }, scales: { x: { display: false }, y: { display: false, beginAtZero: true } } } }); });
+let CUi = 0;
+const CU = D.marcas.flatMap((m) => m.lineas.map((u, j) => ({ u, n: u.nombre, c: m.id === 'kimby' ? (j ? '#C8902A' : '#FFC501') : m.id === 'delicia' ? '#FF3B5C' : '#FF7A1A', ps: ['circle', 'rect', 'triangle', 'rectRot'][CUi++], d: monU(u) })));
+const CMET = [['cost', 'Inversión', (v) => '$' + F.i(v), 'Inversión mensual de cada marca en todos sus canales. Toca una marca en la leyenda para ocultarla o mostrarla.'], ['imp', 'Impresiones', F.M, 'Impresiones mensuales en todos los canales de cada marca.'], ['reach', 'Alcance mensual', F.M, 'Usuarios únicos de cada mes en Meta. Cada línea es independiente: el alcance no se suma entre marcas ni entre meses.'], ['eng', 'Interacciones', F.M, 'Interacciones mensuales en Facebook e Instagram.']];
+let cmpK = 'cost', cmpChart = null;
+const drawCmp = () => { const [k, , fmt, nt] = CMET.find((x) => x[0] === cmpK); $('#cmpN').textContent = nt;
+  $('#cmpSeg').innerHTML = CMET.map(([x, t]) => `<button data-k="${x}" class="${x === cmpK ? 'on' : ''}">${t}</button>`).join('');
+  if (cmpChart) cmpChart.destroy();
+  cmpChart = new Chart($('#cCmp'), { type: 'line', data: { labels: MES, datasets: CU.map((x) => ({ label: x.n, data: x.d[k].map((v) => v || null), borderColor: x.c, backgroundColor: x.c, pointStyle: x.ps, borderWidth: 2.5, pointRadius: 4, pointHoverRadius: 7, tension: .35 })) },
+    options: { layout: { padding: { left: 18, right: 8, top: 6 } }, interaction: { mode: 'index', intersect: false }, plugins: { legend: { labels: { color: 'rgba(255,255,255,.85)' } }, tooltip: { callbacks: { label: (c) => ' ' + c.dataset.label + ': ' + (k === 'cost' ? F.usd0(c.raw) : F.i(c.raw)) } } },
+      scales: { x: { grid: { display: false }, border: { display: false }, ticks: { color: 'rgba(255,255,255,.6)' } }, y: { beginAtZero: true, grace: '8%', grid: { color: 'rgba(255,255,255,.08)' }, border: { display: false }, ticks: { color: 'rgba(255,255,255,.6)', callback: fmt } } } } }); };
+$('#cmpSeg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; cmpK = b.dataset.k; drawCmp(); });
+
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(drawCmp, 60));
+
+// ---------- Animaciones ----------
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const countUp = (el) => { if (RM || el.dataset.cu === el.textContent) return; const t = el.textContent, m = t.match(/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/); if (!m) return;
+  const dec = (m[2].split('.')[1] || '').length, end = parseFloat(m[2].replace(/,/g, '')), f = nf(dec), t0 = performance.now(), dur = 900;
+  const step = (now) => { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = m[1] + f.format(end * e) + m[3]; if (p < 1) requestAnimationFrame(step); else { el.textContent = t; el.dataset.cu = t; } };
+  requestAnimationFrame(step); };
+const NUMSEL = '.kpi b, .st b, .cp .v, .ob .mm b, .hero .side b';
+const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((en) => { if (!en.isIntersecting) return; const el = en.target; io.unobserve(el); el.classList.add('in');
+  el.querySelectorAll('canvas').forEach((cv) => { const c = Chart.getChart(cv); if (c && !RM) { c.reset(); c.update(); } });
+  (el.matches(NUMSEL) ? [el] : [...el.querySelectorAll(NUMSEL)]).forEach(countUp); }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }) : null;
+const reveal = (root = document) => { root.querySelectorAll('.card, .kpi, .ob, .fnd, .cp, .steps, .eq, .rigor, .hero, .cmp, .idx').forEach((el) => { if (el.classList.contains('rv')) return; if (!io) return; el.classList.add('rv'); io.observe(el); }); };
+window.__reveal = () => document.querySelectorAll('.rv').forEach((el) => el.classList.add('in'));
+const recount = (sel) => document.querySelectorAll(sel).forEach((el) => { delete el.dataset.cu; countUp(el); });
+// Indicador de lectura y sección activa
+addEventListener('scroll', () => { const h = document.documentElement, p = h.scrollTop / ((h.scrollHeight - h.clientHeight) || 1); $('#prog').style.width = (p * 100) + '%';
+  let cur = null; JUMPS.forEach(([id]) => { const s = document.getElementById(id); if (s && s.getBoundingClientRect().top < 140) cur = id; });
+  document.querySelectorAll('.jump').forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + cur)); }, { passive: true });
+
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (!b) return; state.b = b.dataset.go; state.line = 0; state.pl = 'all'; state.per = 'all'; render(); $('#panel').scrollIntoView({ behavior: 'smooth' }); });
 
 // ---------- Panel de marca ----------
@@ -487,9 +559,10 @@ function render() {
 
   drawPeriod(); drawGen(); drawAud(); drawObjCharts(); drawCre(); drawEfe(); drawFinds();
   if (tt) drawGoogle();
+  reveal();
 }
 
-function setPer(m) { state.per = m; $('#segPer').querySelectorAll('button').forEach((y) => y.classList.toggle('on', y.dataset.m === m)); drawPeriod(); drawDay(); }
+function setPer(m) { state.per = m; $('#segPer').querySelectorAll('button').forEach((y) => y.classList.toggle('on', y.dataset.m === m)); drawPeriod(); drawDay(); recount('#kpis .kpi b, #objs .mm b'); }
 
 // ---------- 01 Métricas generales ----------
 function drawPeriod() {
@@ -648,7 +721,7 @@ function drawCre() {
   const u = unit(), list = u.cre.slice(0, NB.cre);
   $('#cresSub').textContent = `Los ${u.cre.length} creativos del año ordenados por impresiones. El símbolo de reproducción identifica los videos; la barra muestra el reparto entre Facebook (azul) e Instagram (rosado).`;
   moreBtn('mCre', 'cre', u.cre.length, 'creativos', drawCre);
-  $('#cres').innerHTML = list.map((c, i) => `<article class="cre"><div class="th"><span class="rk">#${i + 1}</span>${isVid(c.nombre) ? `<span class="play">${PLAY}</span><span class="tag">Video</span>` : ''}<div class="ph">${pretty(c.nombre)}</div>${c.url ? `<img src="${c.url}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>
+  $('#cres').innerHTML = list.map((c, i) => `<article class="cre"><div class="th${isVid(c.nombre) ? ' vd' : ''}"><span class="rk">#${i + 1}</span>${isVid(c.nombre) ? `<span class="play">${PLAY}</span><span class="tag">Video</span>` : ''}<div class="ph">${pretty(c.nombre)}</div>${c.url ? `<img src="${c.url}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>
     <div class="bd"><span class="nm">${pretty(c.nombre)}</span><div class="rw"><span>Impresiones</span><b>${F.M(c.imp)}</b></div>${u.ext ? `<div class="rw"><span>${u.ext}</span><b>${F.i(c.ext)}</b></div>` : `<div class="rw"><span>Días al aire</span><b>${c.dias}</b></div>`}<div class="rw"><span>Periodo</span><b>${perTxt(c)}</b></div><div class="pl" title="Facebook ${F.p0(c.fb / (c.fb + c.ig || 1))}"><i style="width:${c.fb / (c.fb + c.ig || 1) * 100}%"></i></div></div></article>`).join('');
 }
 
@@ -813,6 +886,7 @@ function drawFinds() {
 }
 
 render();
+let fontsOk = false; if (document.fonts) document.fonts.ready.then(() => { if (!fontsOk && scrollY < 200) { fontsOk = true; render(); } });
 })();
 </script>
 <!-- Textos justificados y sin guiones -->
