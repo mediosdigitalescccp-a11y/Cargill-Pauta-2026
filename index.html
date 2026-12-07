@@ -458,6 +458,19 @@ body,#panel,.hero,.sec,.kpi,.card{transition:background-color .5s,border-color .
 .hero p::first-letter{font-size:50px;line-height:.8;margin:5px 10px 0 0}
 @media (max-width:1180px){.hero{grid-template-columns:130px minmax(0,1fr)}.hero img{width:130px;height:130px}.hero .side{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}}
 @media (max-width:640px){.hero{grid-template-columns:1fr}.hero .side{grid-template-columns:1fr}.hero .side small,.hero .side b{white-space:normal}}
+
+/* Franja de lectura de los gráficos */
+.ro{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;min-height:40px;margin-top:10px;padding:8px 12px;border-top:1px solid var(--line);background:rgba(237,231,218,.025);border-radius:3px;font-size:12px;color:rgba(237,231,218,.78);transition:background .25s}
+.ro.live{background:rgb(var(--g-rgb) / .08);box-shadow:inset 3px 0 0 var(--gold)}
+.ro .ph{color:var(--muted);font-style:normal;font-size:11.5px}
+.ro .tt{font-weight:800;color:#fff;font-size:12.5px;padding-right:4px}
+.ro .it{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.ro .it i{width:10px;height:10px;border-radius:2px;flex:none}
+.ro .it b{color:#fff;font-weight:800}
+.ro .ex{color:var(--gold2);font-weight:700}
+@media (max-width:640px){.ro{min-height:58px}.ro .it{white-space:normal}}
+.cmp .ro{--gold:#C9A961;--g-rgb:201 169 97}
+canvas{cursor:pointer;touch-action:pan-y}
 </style>
 </head>
 <body data-b="kimby"><div class="prog" id="prog"></div>
@@ -522,7 +535,7 @@ const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.
 Chart.defaults.font.family = 'Montserrat'; Chart.defaults.font.size = 11; Chart.defaults.color = '#A3ACB9'; Chart.defaults.borderColor = 'rgba(237,231,218,.08)';
 Chart.defaults.plugins.legend.labels.boxWidth = 10; Chart.defaults.plugins.legend.labels.boxHeight = 10; Chart.defaults.plugins.legend.labels.usePointStyle = true;
 Chart.defaults.plugins.tooltip.backgroundColor = '#05080C'; Chart.defaults.plugins.tooltip.borderColor = 'rgba(201,169,97,.55)'; Chart.defaults.plugins.tooltip.borderWidth = 1; Chart.defaults.plugins.tooltip.padding = 10; Chart.defaults.plugins.tooltip.titleFont = { weight: '800' };
-Chart.defaults.maintainAspectRatio = false; Chart.defaults.animation = { duration: 800, easing: 'easeOutQuart' }; Chart.defaults.layout.padding = { top: 6, right: 6, left: 8 };
+Chart.defaults.maintainAspectRatio = false; Object.assign(Chart.defaults.animation, { duration: 800, easing: 'easeOutQuart' }); Chart.defaults.layout.padding = { top: 6, right: 6, left: 8 };
 if (document.fonts) document.fonts.ready.then(() => Chart.instances && Object.values(Chart.instances).forEach((c) => c.update('none')));
 
 // ---------- Agregación ----------
@@ -570,11 +583,45 @@ const ultraBand = {
 const baseLine = {
   id: 'base', afterDatasetsDraw(c, a, o) { if (!o || o.y == null) return; const y = c.scales.y.getPixelForValue(o.y), ar = c.chartArea, ctx = c.ctx;
     ctx.save(); ctx.strokeStyle = '#EDE7DA'; ctx.lineWidth = 1.5; ctx.setLineDash([6, 4]); ctx.beginPath(); ctx.moveTo(ar.left, y); ctx.lineTo(ar.right, y); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = '#EDE7DA'; ctx.font = '800 10px Montserrat'; ctx.textAlign = 'right'; ctx.fillText('BASE 100 = promedio del año', ar.right, y - 6); ctx.restore(); } };
+    if (ar.right - ar.left > 560) { ctx.fillStyle = '#EDE7DA'; ctx.font = '800 10px Montserrat'; ctx.textAlign = 'right'; ctx.fillText('BASE 100 = promedio del año', ar.right, y - 6); } ctx.restore(); } };
 const valLabels = {
   id: 'vals', afterDatasetsDraw(c, a, o) { if (!o || !o.on) return; const ctx = c.ctx; ctx.save(); ctx.font = '800 11px Montserrat'; ctx.textAlign = 'center'; ctx.fillStyle = '#EDE7DA';
     c.getDatasetMeta(o.ds || 0).data.forEach((el, i) => { const v = o.values[i]; if (v == null) return; const up = v >= 100; ctx.fillText(F.i(v), el.x, up ? el.y - 6 : el.y + 14); }); ctx.restore(); } };
 Chart.register(ultraBand, baseLine, valLabels);
+// ---------- Barras y líneas sin chocar: barras en la franja inferior, líneas en la superior ----------
+const SEPCB = new WeakMap();
+const sepPlug = { id: 'sep', beforeUpdate(c) { const sc = (c.config.options || {}).scales || {}; if (!sc.y || !sc.y2) return;
+  const vis = c.data.datasets.filter((d, i) => c.isDatasetVisible(i)), typ = (d) => d.type || c.config.type, ax = (d) => d.yAxisID || 'y';
+  const bars = vis.filter((d) => typ(d) === 'bar'), lines = vis.filter((d) => typ(d) === 'line'); if (!bars.length || !lines.length) return;
+  const bAx = ax(bars[0]), lAx = ax(lines[0]); if (bAx === lAx || bars.some((d) => ax(d) !== bAx) || lines.some((d) => ax(d) !== lAx)) return;
+  const num = (v) => (Array.isArray(v) ? v[1] : v), stk = sc[bAx].stacked, n = Math.max(...c.data.datasets.map((d) => d.data.length));
+  let bMax = 0; for (let i = 0; i < n; i++) { const vals = bars.map((d) => +num(d.data[i]) || 0); bMax = Math.max(bMax, stk ? vals.reduce((a, b) => a + b, 0) : Math.max(...vals)); }
+  const lv = lines.flatMap((d) => d.data.map(num)).filter((v) => v != null && isFinite(v)); if (!bMax || !lv.length) return;
+  const lMin = Math.min(...lv), lMax = Math.max(...lv), r = (lMax - lMin) || Math.abs(lMax) * 0.2 || 1;
+  sc[bAx].max = bMax / 0.56; sc[bAx].min = 0; delete sc[bAx].grace;
+  sc[lAx].max = lMax + r * 0.18; sc[lAx].min = lMin - r * 1.75; delete sc[lAx].grace; sc[lAx].beginAtZero = false;
+  const wrap = (o, hide) => { const t = o.ticks = o.ticks || {}; if (!SEPCB.has(t)) SEPCB.set(t, t.callback || null); const cb = SEPCB.get(t); t.callback = function (v, i, a) { return hide(v) ? '' : cb ? cb.call(this, v, i, a) : this.getLabelForValue(v); }; };
+  wrap(sc[lAx], (v) => v < 0); wrap(sc[bAx], (v) => v > bMax * 1.12); } };
+// ---------- Lectura del gráfico: al tocar o pasar el cursor, el resultado aparece en una franja propia debajo del gráfico (no tapa nada) ----------
+const esc = (x) => String(x).replace(/[&<>]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
+const RO0 = '<span class="ph">Toca o pasa el cursor sobre el gráfico para ver el resultado.</span>';
+const roOf = (chart) => { if (chart.canvas.closest('.sp')) return null; const box = chart.canvas.parentElement; let r = box.nextElementSibling;
+  if (!r || !r.classList.contains('ro')) { r = document.createElement('div'); r.className = 'ro'; r.innerHTML = RO0; box.after(r); } return r; };
+const extTip = (ctx) => { const { chart, tooltip: t } = ctx; const ro = roOf(chart); if (!ro) return;
+  if (!t || t.opacity === 0 || !t.dataPoints || !t.dataPoints.length) { ro.classList.remove('live'); return; }
+  const rows = t.body.map((b, i) => { const lc = t.labelColors[i] || {}, col = typeof lc.backgroundColor === 'string' && lc.backgroundColor !== 'transparent' ? lc.backgroundColor : lc.borderColor; const txt = b.lines.join(' ').trim(); if (!txt) return ''; const k = txt.indexOf(':');
+    return `<span class="it"><i style="background:${col}"></i>${k > 0 ? `${esc(txt.slice(0, k))} <b>${esc(txt.slice(k + 1).trim())}</b>` : `<b>${esc(txt)}</b>`}</span>`; }).join('');
+  const ex = (t.afterBody || []).filter(Boolean).map((x) => `<span class="it ex">${esc(x)}</span>`).join('');
+  ro.innerHTML = `${t.title && t.title.length ? `<span class="tt">${esc(t.title.join(' '))}</span>` : ''}${rows}${ex}`; ro.classList.add('live'); };
+const roInit = { id: 'roInit', afterInit(c) { const r = roOf(c); if (r) { r.innerHTML = RO0; r.classList.remove('live'); } } };
+// Guía vertical en el punto activo
+const guide = { id: 'guide', afterDatasetsDraw(c) { if (c.canvas.closest('.sp')) return; const a = c.getActiveElements(); if (!a.length || c.config.type === 'doughnut') return; const x = a[0].element.x, ar = c.chartArea, ctx = c.ctx;
+  ctx.save(); ctx.strokeStyle = 'rgba(237,231,218,.35)'; ctx.setLineDash([3, 4]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, ar.top); ctx.lineTo(x, ar.bottom); ctx.stroke(); ctx.restore(); } };
+Chart.defaults.plugins.tooltip.enabled = false; Chart.defaults.plugins.tooltip.external = extTip;
+Chart.defaults.events = ['mousemove', 'mouseout', 'click', 'touchstart', 'touchmove']; Chart.defaults.interaction.mode = 'index'; Chart.defaults.interaction.intersect = false;
+Chart.register(roInit, guide);
+Chart.register(sepPlug);
+
 const ultraOpt = (b) => (b.ultra ? { on: true, from: MONTHS.indexOf(b.ultra[0]), to: MONTHS.indexOf(b.ultra[1]) } : { on: false });
 const tipNum = (fmt) => ({ callbacks: { label: (c) => ' ' + c.dataset.label + ': ' + fmt[c.dataset.yAxisID || 'y'](c.raw) } });
 
@@ -993,7 +1040,7 @@ function drawEfe() {
     <div class="cp"><div class="w"><b>Eficiencia</b><span>20%</span></div><code>CPM del año ÷ CPM del mes</code><div class="v">${F.usd2(E.CPM)}</div><p>CPM promedio del año. Un mes con CPM menor al promedio suma eficiencia; uno más caro la resta.</p></div>
   </div>
   <section class="card mt"><h4>IEC por mes</h4><p class="sub">Cada barra parte de la base 100: hacia arriba, el mes superó el promedio del año; hacia abajo, quedó por debajo. El valor del índice aparece en cada barra.</p>
-    <div class="lg"><span><i style="background:${P[0]}"></i>Arriba de la base (105 o más)</span><span><i style="background:${P[1]}"></i>En la base (95 a 104)</span><span><i style="background:#4A5566"></i>Debajo de la base (menos de 95)</span></div>
+    <div class="lg"><span><i style="background:${P[0]}"></i>Arriba de la base (105 o más)</span><span><i style="background:${P[1]}"></i>En la base (95 a 104)</span><span><i style="background:#4A5566"></i>Debajo de la base (menos de 95)</span><span><i style="background:none;border-top:2px dashed #EDE7DA;height:0;width:14px;border-radius:0"></i>Base 100 = promedio del año</span></div>
     <div class="ch tall"><canvas id="cIEC"></canvas></div></section>
   <div class="res">
     <div class="kpi"><small>Mejor mes</small><b>${MESL[+bestM.m.slice(5) - 1]}</b><span>IEC ${F.i(bestM.v)}</span></div>
